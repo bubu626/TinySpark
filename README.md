@@ -12,7 +12,7 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/bubu626/TinySpark)](https://github.com/bubu626/TinySpark/commits/master)
 [![GitHub pull request](https://img.shields.io/badge/PRs-welcome-blue)](https://github.com/bubu626/TinySpark/pulls)
 
-<a href="./README_letter.md" style="color: #2c3e50; font-weight: bold; text-decoration: none;">
+<a href="./README_letter.md" style="text-decoration: none; color: #27ae60; font-weight: 800;">
   《给大语言模型初学者的一封信》
 </a>
 
