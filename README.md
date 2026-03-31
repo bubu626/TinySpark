@@ -13,7 +13,7 @@
 [![GitHub pull request](https://img.shields.io/badge/PRs-welcome-blue)](https://github.com/bubu626/TinySpark/pulls)
 
 <div align="center">
-[#《给大语言模型初学者的一封信》](./README_letter.md)
+# [《给大语言模型初学者的一封信》](./README_letter.md)
 </div>
 
 * 此开源项目从 0 开始，对官方开源的DeepSeek-V3代码进行预训练、微调等，得到80M参数规模的小模型，支持增加/缩小参数规模。
