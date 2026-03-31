@@ -12,7 +12,7 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/bubu626/TinySpark)](https://github.com/bubu626/TinySpark/commits/master)
 [![GitHub pull request](https://img.shields.io/badge/PRs-welcome-blue)](https://github.com/bubu626/TinySpark/pulls)
 
-## [《给大语言模型初学者的一封信》](./README_letter.md)
+# <a href="./README_letter.md" style="text-decoration: none; color: #27ae60;">《给大语言模型初学者的一封信》</a>
 
 * 此开源项目从 0 开始，对官方开源的DeepSeek-V3代码进行预训练、微调等，得到80M参数规模的小模型，支持增加/缩小参数规模。
 * 本项目的模型选取官方开源的DeepSeek-V3代码，流程代码参考minimind项目，具备两个超人气项目的双重背书。
