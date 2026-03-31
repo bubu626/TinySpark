@@ -14,6 +14,15 @@
 
 <br><br>
 
+<h1 style="border-bottom: none; text-align: center; margin: 0;">
+  <a href="./README_letter.md" style="text-decoration: none; color: #27ae60;">
+    《给大语言模型初学者的一封信》
+  </a>
+</h1>
+
+<br><br>
+<br><br>
+
 
 
 
