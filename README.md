@@ -14,11 +14,12 @@
 
 <br><br>
 
-<h1 style="border-bottom: none; text-align: center; margin: 0;">
-  <a href="./README_letter.md" style="text-decoration: none; color: #27ae60;">
+<div style="text-align: center; margin: 25px 0;">
+  <a href="./README_letter.md" 
+     style="font-size: 2.5em; font-weight: bold; color: #27ae60; text-decoration: none; border-bottom: none !important;">
     《给大语言模型初学者的一封信》
   </a>
-</h1>
+</div>
 
 <br><br>
 <br><br>
