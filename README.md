@@ -33,10 +33,10 @@
 
 # 🎓 引用
 
-如果 `MiniMind` 对您的研究或工作有所帮助，欢迎引用：
+如果 `TinySpark` 对您的研究或工作有所帮助，欢迎引用：
 
 ```bibtex
-@misc{minimind,
+@misc{TinySpark,
   title = {TinySpark: Tiny spark},
   author = {bubu626},
   year = {2026},
