@@ -17,9 +17,8 @@
 
 
 
-# <a href="./README_letter.md" style="text-decoration: none; border-bottom: none; color: #27ae60;">
-  《给大语言模型初学者的一封信》
-</a>
+# <a href="./README_letter.md" style="text-decoration: none; border-bottom: none; color: #27ae60;">《给大语言模型初学者的一封信》</a>
+
 
 
 
