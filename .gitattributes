@@ -1,0 +1,2 @@
+# 所有 .sh 脚本强制使用 LF 换行符，Windows/Linux 都不转换
+*.sh text eol=lf
