@@ -28,8 +28,8 @@
 * 本项目旨在将作者以及贡献者对模型结构的理解进行整理、澄清和分享，将模型结构的理解门槛降为0，让任何人能够直接上手做模型结构的研究和实验。
 
 > 注：本项目基于 Apache 2.0 协议开源，同时引用了deepseek-ai/DeepSeek-V3和jingyaogong/minimind两个项目的代码，已在具体代码片段中加以说明。
-
 ---
+
 # 1 快速开始
 ## 1.1 拉取项目和数据集
 * 如果你没有GPU，点击这里
@@ -41,11 +41,25 @@ cd ./tinySpark
 
 ## 1.2 执行预训练
 该命令首先删除旧的日志文件，创建新的日志文件记录预训练日志。setsid会挂起进程，因此退出终端不中断训练。
+如果你已经连通了wandb可以在命令的pretrain_deepseek_v3.py后追加参数：--use_wandb。
 ```bash
 rm -rf logs/single.log && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
 ```
-如果你已经连通了wandb可以增加参数：--use_wandb
+查看日志的命令：
+```bash
+tail -200f logs/single.log
+```
+
 ## 1.3 执行SFT微调
+单卡SFT命令
+```bash
+rm -rf logs/single-sft.log && setsid python -u pretrain_deepseek_v3.py --sft_switch >> logs/single-sft.log 2>&1
+```
+多卡SFT命令
+```bash
+torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
+```
+
 ## 1.4 模型问答
 
 # 2 DeepSeek-V3源码特性解读
