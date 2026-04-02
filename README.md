@@ -42,8 +42,9 @@ cd ./tinySpark
 ## 1.2 执行预训练
 该命令首先删除旧的日志文件，创建新的日志文件记录预训练日志，
 ```bash
-rm -rf logs/single.log && setsid python -u pretrain_deepseek_v3.py --use_wandb >> logs/single.log 2>&1
+rm -rf logs/single.log && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
 ```
+如果你已经连通了wandb可以增加参数：--use_wandb
 ## 1.3 执行SFT微调
 ## 1.4 模型问答
 
