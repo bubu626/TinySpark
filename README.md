@@ -40,7 +40,7 @@ cd ./tinySpark
 ```
 
 ## 1.2 执行预训练
-该命令首先删除旧的日志文件，创建新的日志文件记录预训练日志，
+该命令首先删除旧的日志文件，创建新的日志文件记录预训练日志。setsid会挂起进程，因此退出终端不中断训练。
 ```bash
 rm -rf logs/single.log && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
 ```
