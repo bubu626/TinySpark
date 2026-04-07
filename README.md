@@ -66,11 +66,6 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 2.1 MLA的实现
 ## 2.2 naive和absorb的区别
 ### 2.2.1 公式等价性
-$K \quad= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T$  
-$Q \cdot K^T = Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T$  
-$\quad= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T$  
-$\quad= Q \cdot W_{KV_b} \cdot (X \cdot W_{KV_a}^T)^T$
-
 $$
 \begin{flalign*}
 K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
@@ -80,14 +75,6 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 \end{flalign*}
 $$
 
-### 键矩阵计算
-$K = X \cdot W_{KV_a}^T \cdot W_{KV_b}^T$
-
-### 注意力得分Score公式
-$S = \frac{Q \cdot K^T}{\sqrt{d_k}}$
-
-### 原始缩放点积注意力公式
-$\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{Q\cdot K^T}{\sqrt{d_k}}\right)\cdot V$
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
