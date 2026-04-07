@@ -76,6 +76,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 $$
 
 $$
+\boldsymbol{
 \begin{flalign*}
 &\text{原始缩放点积注意力公式：}\\
 \text{Attention}(Q, K, V) &= \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V\\
@@ -86,6 +87,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 &= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T \\
 &= Q \cdot W_{KV_b} \cdot (X \cdot W_{KV_a}^T)^T
 \end{flalign*}
+}
 $$
 
 ### 2.2.2 复杂度对比
