@@ -90,13 +90,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b})^T \\
 \end{flalign*}
 $$
 
-$$
-\begin{flalign*}
-Q \cdot K^T &= Q \cdot (X \cdot W_{\text{kv\_{}a}}^T \cdot W_{\text{kv\_{}b}})^T \\
-&= Q \cdot W_{\text{kv\_{}b}} \cdot W_{\text{kv\_{}a}} \cdot X^T \\
-&= Q \cdot W_{\text{kv\_{}b}} \cdot (X \cdot W_{\text{kv\_{}a}}^T)^T
-\end{flalign*}
-$$
+
 
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
