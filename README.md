@@ -75,6 +75,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 \end{flalign*}
 $$
 
+$$
 \begin{flalign*}
 \text{Attention}(Q, K, V) &= \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V \\
 K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
@@ -82,6 +83,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 &= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T \\
 &= Q \cdot W_{KV_b} \cdot (X \cdot W_{KV_a}^T)^T
 \end{flalign*}
+$$
 
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
