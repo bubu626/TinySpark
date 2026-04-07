@@ -82,7 +82,7 @@ K &= X \cdot W_{kv_a}^T \cdot W_{kv_b}^T \\
 \end{flalign*}
 $$
 
-naive模式，<i>Q</i>·<i>K</i>ᵀ的计算与原始注意力公式并无差异：
+naive模式，<i>Q</i>·<i>K</i>ᵀ 的计算与原始注意力公式并无差异：
 
 $$
 \begin{flalign*}
@@ -90,7 +90,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b})^T \\
 \end{flalign*}
 $$
 
-absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X</i>·<i>W</i><sub>kv_a</sub>ᵀ，那么通过等式变换后<i>W</i><sub>kv_b</sub>就需要先与 <i>Q</i> 运算：
+absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X</i>·<i>W</i><sub>kv_a</sub>ᵀ，那么通过等式变换后 <i>W</i><sub>kv_b</sub> 就需要先与 <i>Q</i> 运算：
 
 $$
 \begin{flalign*}
