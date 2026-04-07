@@ -92,9 +92,9 @@ $$
 
 $$
 \begin{flalign*}
-Q \cdot K^T &= Q \cdot (X \cdot W_{kv\_a}^T \cdot W_{kv\_b})^T \\
-&= Q \cdot W_{kv\_b} \cdot W_{kv\_a} \cdot X^T \\
-&= Q \cdot W_{kv\_b} \cdot (X \cdot W_{kv\_a}^T)^T
+Q \cdot K^T &= Q \cdot (X \cdot W_{{kv_a}}^T \cdot W_{{kv_b}})^T \\
+&= Q \cdot W_{{kv_b}} \cdot W_{{kv_a}} \cdot X^T \\
+&= Q \cdot W_{{kv_b}} \cdot (X \cdot W_{{kv_a}}^T)^T
 \end{flalign*}
 $$
 
