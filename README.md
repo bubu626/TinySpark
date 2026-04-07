@@ -66,18 +66,13 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 2.1 MLA的实现
 ## 2.2 naive和absorb的区别
 ### 2.2.1 公式等价性
-$$
-\begin{flalign*}
-K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
-Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
-&= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T \\
-&= Q \cdot W_{KV_b} \cdot (X \cdot W_{KV_a}^T)^T
-\end{flalign*}
-$$
-
+原始注意力公式为：
 $$
 \begin{flalign*}
 Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
+\end{flalign*}
+$$
+naive和absorb的区别就在于对\frac{Q \cdot K^T}部分的处理
 K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
 Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 &= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T \\
