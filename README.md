@@ -74,7 +74,7 @@ Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
 \end{flalign*}
 $$
 
-从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>Q</i>·<i>K</i>ᵀ 中 <i>K</i> 的处理上，在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W</i><sub>kv_a</sub> 和 <i>W</i><sub>kv_b</sub>，其中 <i>W</i><sub>kv_a</sub> 叫作“压缩矩阵”， <i>W</i><sub>kv_b</sub> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
+从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>Q</i>·<i>Kᵀ</i> 中 <i>K</i> 的处理上，在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W</i><sub>kv_a</sub> 和 <i>W</i><sub>kv_b</sub>，其中 <i>W</i><sub>kv_a</sub> 叫作“压缩矩阵”， <i>W</i><sub>kv_b</sub> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
 
 $$
 \begin{flalign*}
@@ -82,7 +82,7 @@ K &= X \cdot W_{kv_a}^T \cdot W_{kv_b}^T \\
 \end{flalign*}
 $$
 
-naive模式，<i>Q</i>·<i>K</i>ᵀ 的计算与原始注意力公式并无差异：
+naive模式，<i>Q</i>·<i>Kᵀ</i> 的计算与原始注意力公式并无差异：
 
 $$
 \begin{flalign*}
@@ -90,7 +90,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 \end{flalign*}
 $$
 
-absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X</i>·<i>W</i><sub>kv_a</sub>ᵀ，那么通过等式变换后 <i>W</i><sub>kv_b</sub> 就需要先与 <i>Q</i> 运算：
+absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X</i>·<i>Wᵀ</i><sub>kv_a</sub>，那么通过等式变换后 <i>W</i><sub>kv_b</sub> 就需要先与 <i>Q</i> 运算：
 
 $$
 \begin{flalign*}
