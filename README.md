@@ -80,10 +80,16 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 \end{flalign*}
 $$
 
-K = X · W<sub>KV_a</sub><sup>⊤</sup> · W<sub>KV_b</sub><sup>⊤</sup>  
-QK<sup>⊤</sup> = Q · (X · W<sub>KV_a</sub><sup>⊤</sup> · W<sub>KV_b</sub>)<sup>⊤</sup>  
-    = Q · W<sub>KV_b</sub> · W<sub>KV_a</sub> · X<sup>⊤</sup>  
-    = Q · W<sub>KV_b</sub> · (X · W<sub>KV_a</sub><sup>⊤</sup>)<sup>⊤</sup>
+<div style="text-align: left;">
+$$
+\begin{aligned}
+K &= X \cdot W_{KV\_a}^\top \cdot W_{KV\_b}^\top \\
+QK^\top &= Q \cdot (X \cdot W_{KV\_a}^\top \cdot W_{KV\_b})^\top \\
+&= Q \cdot W_{KV\_b} \cdot W_{KV\_a} \cdot X^\top \\
+&= Q \cdot W_{KV\_b} \cdot (X \cdot W_{KV\_a}^\top)^\top
+\end{aligned}
+$$
+</div>
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
