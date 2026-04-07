@@ -71,7 +71,8 @@ $Q \cdot K^T = Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T$
 $\quad= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T$  
 $\quad= Q \cdot W_{KV_b} \cdot (X \cdot W_{KV_a}^T)^T$
 
-\begin{aligned}K &= X \cdot W_{\mathrm{KV}a}^T \cdot W{\mathrm{KV}b}^T \
+\begin{aligned}
+K &= X \cdot W_{\mathrm{KV}a}^T \cdot W{\mathrm{KV}b}^T \
 Q \cdot K^T &= Q \cdot \left(X \cdot W{\mathrm{KV}a}^T \cdot W{\mathrm{KV}b}\right)^T \
 &= Q \cdot W{\mathrm{KV}b} \cdot W{\mathrm{KV}a} \cdot X^T \
 &= Q \cdot W{\mathrm{KV}b} \cdot \left(X \cdot W{\mathrm{KV}_a}^T\right)^T\
