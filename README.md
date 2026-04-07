@@ -72,7 +72,7 @@ $$
 Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
 \end{flalign*}
 $$
-naive和absorb的区别就在于对\frac{Q \cdot K^T}部分的处理
+
 $$
 \begin{flalign*}
 K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
