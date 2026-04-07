@@ -75,30 +75,13 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 \end{flalign*}
 $$
 
-### 缩放点积注意力计算
-原始注意力公式：
-$$
-\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
-$$
-
-键矩阵定义：
-$$
-K = X W_{\text{KV}_a}^\top W_{\text{KV}_b}^\top
-$$
-
-矩阵推导过程：
-$$
-\begin{align*}
-Q K^\top &= Q \cdot (X W_{\text{KV}_a}^\top W_{\text{KV}_b}^\top)^\top \\
-&= Q W_{\text{KV}_b} W_{\text{KV}_a} X^\top \\
-&= Q W_{\text{KV}_b} \cdot (X W_{\text{KV}_a}^\top)^\top
-\end{align*}
-$$
-
-代入推导结果的完整公式：
-$$
-\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{Q W_{\text{KV}_b} W_{\text{KV}_a} X^\top}{\sqrt{d_k}}\right) V
-$$
+\begin{flalign*}
+\text{Attention}(Q, K, V) &= \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V \\
+K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
+Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
+&= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T \\
+&= Q \cdot W_{KV_b} \cdot (X \cdot W_{KV_a}^T)^T
+\end{flalign*}
 
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
