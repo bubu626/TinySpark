@@ -67,7 +67,7 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 2.2 naive和absorb的区别
 ### 2.2.1 公式等价性
 ### 2.2.2 复杂度对比
-### 2.2.3 适用场景
+### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
 ## 2.4 RoPE在V3中的实现
 ## 2.5 MoE工作原理(无辅助损失负载均衡策略)
