@@ -74,6 +74,8 @@ Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
 \end{flalign*}
 $$
 
+再澄清一下各矩阵的形状，以检查推导是否正确：
+
 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>Q</i>·<i>Kᵀ</i> 中 <i>K</i> 的处理上，在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W</i><sub>kv_a</sub> 和 <i>W</i><sub>kv_b</sub>，其中 <i>W</i><sub>kv_a</sub> 叫作“压缩矩阵”， <i>W</i><sub>kv_b</sub> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
 
 $$
@@ -99,6 +101,11 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 &= Q \cdot W_{kv_b} \cdot (X \cdot W_{kv_a}^T)^T
 \end{flalign*}
 $$
+
+上式中 <i>Q</i>·<i>W</i><sub>kv_b</sub> 对应的源码为：
+
+<i>(X·Wᵀ<sub>kv_a</sub>)</i> 对应的源码为：
+
 
 
 
