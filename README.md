@@ -80,16 +80,14 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 \end{flalign*}
 $$
 
-<div style="text-align: left;">
-$$
-\begin{aligned}
-K &= X \cdot W_{KV\_a}^\top \cdot W_{KV\_b}^\top \\
-QK^\top &= Q \cdot (X \cdot W_{KV\_a}^\top \cdot W_{KV\_b})^\top \\
-&= Q \cdot W_{KV\_b} \cdot W_{KV\_a} \cdot X^\top \\
-&= Q \cdot W_{KV\_b} \cdot (X \cdot W_{KV\_a}^\top)^\top
-\end{aligned}
-$$
-</div>
+### 键矩阵计算
+$K = X \cdot W_{KV_a}^T \cdot W_{KV_b}^T$
+
+### 注意力得分Score公式
+$S = \frac{Q \cdot K^T}{\sqrt{d_k}}$
+
+### 原始缩放点积注意力公式
+$\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{Q\cdot K^T}{\sqrt{d_k}}\right)\cdot V$
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
