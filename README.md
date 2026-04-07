@@ -77,7 +77,7 @@ $$
 
 $$
 \begin{flalign*}
-Attention(Q, K, V) &= softmax(\frac{QK^T}{\sqrt{d_k}})V \\
+Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}})V \\
 K &= X \cdot W_{KV_a}^T \cdot W_{KV_b}^T \\
 Q \cdot K^T &= Q \cdot (X \cdot W_{KV_a}^T \cdot W_{KV_b})^T \\
 &= Q \cdot W_{KV_b} \cdot W_{KV_a} \cdot X^T \\
