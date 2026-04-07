@@ -68,10 +68,10 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ### 2.2.1 公式等价性
 $$
 \begin{aligned}
-K &= X \cdot W_{KV\_a}^T \cdot W_{KV\_b}^T \\
-Q \cdot K^T &= Q \cdot (X \cdot W_{KV\_a}^T \cdot W_{KV\_b})^T \\
-&= Q \cdot W_{KV\_b} \cdot W_{KV\_a} \cdot X^T \\
-&= Q \cdot W_{KV\_b} \cdot (X \cdot W_{KV\_a}^T)^T
+K &= X \cdot W_{KV\_a}^T \cdot W_{KV\_b}^T                     (1)\\
+Q \cdot K^T &= Q \cdot (X \cdot W_{KV\_a}^T \cdot W_{KV\_b})^T (2)\\
+&= Q \cdot W_{KV\_b} \cdot W_{KV\_a} \cdot X^T                 (3)\\
+&= Q \cdot W_{KV\_b} \cdot (X \cdot W_{KV\_a}^T)^T             (4)
 \end{aligned}
 $$
 ### 2.2.2 复杂度对比
