@@ -67,12 +67,12 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 2.2 naive和absorb的区别
 ### 2.2.1 公式等价性
 ```math
-\begin{align*}
+\begin{aligned}
 K &= X \cdot W_{KV\_a}^T \cdot W_{KV\_b}^T \\
 Q \cdot K^T &= Q \cdot (X \cdot W_{KV\_a}^T \cdot W_{KV\_b})^T \\
 &= Q \cdot W_{KV\_b} \cdot W_{KV\_a} \cdot X^T \\
 &= Q \cdot W_{KV\_b} \cdot (X \cdot W_{KV\_a}^T)^T
-\end{align*}
+\end{aligned}
 ### 2.2.2 复杂度对比
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
