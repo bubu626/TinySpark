@@ -122,14 +122,14 @@ kv = self.wkv_a(x)
 #### 为了对比资源开销和速度提升，先澄清符号含义  
 | 符号 | 含义 | 核心特性 |
 | :--- | :--- | :--- |
-| $\boldsymbol{b}$ | batch size | 批大小 |
-| $\boldsymbol{s}$ | 序列长度 seq_len | 长序列下主导性能 |
-| $\boldsymbol{h}$ | n_local_heads | 本地注意力头数 |
-| $\boldsymbol{d_{qn}}$ | qk_nope_head_dim | Query/Key 无位置编码维度 |
-| $\boldsymbol{d_{qr}}$ | qk_rope_head_dim | Query/Key 旋转位置编码维度 |
-| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | qk_head_dim | Query/Key 总维度 |
-| $\boldsymbol{d_v}$ | v_head_dim | Value 维度 |
-| $\boldsymbol{r_{kv}}$ | kv_lora_rank | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
+| $\boldsymbol{b}$ | $\boldsymbol{\mathtt{batch\ size}}$ | 批大小 |
+| $\boldsymbol{s}$ | $\boldsymbol{\mathtt{序列长度\ seq\_len}}$ | 长序列主导性能 |
+| $\boldsymbol{h}$ | $\boldsymbol{\mathtt{n\_local\_heads}}$ | 本地注意力头数 |
+| $\boldsymbol{d_{qn}}$ | $\boldsymbol{\mathtt{qk\_nope\_head\_dim}}$ | Query/Key 无位置编码维度 |
+| $\boldsymbol{d_{qr}}$ | $\boldsymbol{\mathtt{qk\_rope\_head\_dim}}$ | Query/Key 旋转位置编码维度 |
+| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | $\boldsymbol{\mathtt{qk\_head\_dim}}$ | Query/Key 总维度 |
+| $\boldsymbol{d_v}$ | $\boldsymbol{\mathtt{v\_head\_dim}}$ | Value 维度 |
+| $\boldsymbol{r_{kv}}$ | $\boldsymbol{\mathtt{kv\_lora\_rank}}$ | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
 
 #### 显存开销对比
 | 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
