@@ -81,7 +81,7 @@ $$
 <i>W<sub>kv_b</sub></i>形状：[qk_dim，kv_rank]  <br>
 说明：kv_rank标识语义压缩到一个小维度，qk_dim表示投影后的q和k的语义维度。  <br>
 
-#### 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>Q·Kᵀ</i> 中 <i>K</i> 的处理上，在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
+#### 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>KV</i> 的压缩存储上，仅对<i>K</i>的处理进行说明。在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
 
 $$
 \begin{flalign*}
