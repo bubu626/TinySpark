@@ -133,8 +133,8 @@ kv = self.wkv_a(x)
 #### 显存开销对比
 | 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
 | :--- | :--- | :--- | :--- |
-| 缓存张量 | `k_cache + v_cache` | `kv_cache + pe_cache` | - |
-| 张量形状 | `[b, s, h, d_qk]`<br/>`[b, s, h, d_v]` | `[b, s, r_kv]`<br/>`[b, s, d_qr]` | - |
+| 缓存张量 | k_cache + v_cache | kv_cache + pe_cache | - |
+| 张量形状 | [b, s, h, d_qk]<br/>[b, s, h, d_v] | [b, s, r_kv]<br/>[b, s, d_qr] | - |
 | 单 token 显存占用 | $h \cdot (d_{qk} + d_v)$ | $r_{kv} + d_{qr}$ | 约 10~15 倍 |
 | 整段序列总显存 | $b \cdot s \cdot h \cdot (d_{qk} + d_v)$ | $b \cdot s \cdot (r_{kv} + d_{qr})$ | 节省 90%+ |
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
