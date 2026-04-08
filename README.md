@@ -120,6 +120,17 @@ kv = self.wkv_a(x)
 
 ### 2.2.2 复杂度对比
 
+| 符号 | 含义 | 核心特性 |
+| :--- | :--- | :--- |
+| $b$ | batch size | 批大小 |
+| $s$ | 序列长度 seq_len | 长序列下主导性能 |
+| $h$ | n_local_heads | 本地注意力头数 |
+| $d_{qn}$ | qk_nope_head_dim | Query/Key 无位置编码维度 |
+| $d_{qr}$ | qk_rope_head_dim | Query/Key 旋转位置编码维度 |
+| $d_{qk} = d_{qn} + d_{qr}$ | qk_head_dim | Query/Key 总维度 |
+| $d_v$ | v_head_dim | Value 维度 |
+| $r_{kv}$ | kv_lora_rank | 低秩核心维度（远小于 $h \cdot d_{qn}$） |
+
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
 ## 2.4 RoPE在V3中的实现
