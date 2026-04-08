@@ -66,7 +66,7 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 2.1 MLA的实现
 ## 2.2 naive和absorb的区别
 ### 2.2.1 公式等价性
-原始注意力公式：
+* 原始注意力公式：
 
 $$
 \begin{flalign*}
@@ -74,14 +74,14 @@ Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
 \end{flalign*}
 $$
 
-先澄清一下各矩阵的形状，以检查推导是否正确：  <br>
-<i>X</i>：[b, s, dim]  <br>
-<i>Q</i>：[b, s, qk_dim]  <br>
-<i>W<sub>kv_a</sub></i>：[kv_rank，dim]  <br>
-<i>W<sub>kv_b</sub></i>：[qk_dim，kv_rank]  <br>
+* 先澄清一下各矩阵的形状，以检查推导是否正确：  <br>
+<i>X</i>形状：[b, s, dim]  <br>
+<i>Q</i>形状：[b, s, qk_dim]  <br>
+<i>W<sub>kv_a</sub></i>形状：[kv_rank，dim]  <br>
+<i>W<sub>kv_b</sub></i>形状：[qk_dim，kv_rank]  <br>
 说明：kv_rank标识语义压缩到一个小维度，qk_dim表示投影后的q和k的语义维度。  <br>
 
-从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>Q·Kᵀ</i> 中 <i>K</i> 的处理上，在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
+* 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>Q·Kᵀ</i> 中 <i>K</i> 的处理上，在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
 
 $$
 \begin{flalign*}
@@ -89,7 +89,7 @@ K &= X \cdot W_{kv_a}^T \cdot W_{kv_b}^T \\
 \end{flalign*}
 $$
 
-naive模式，<i>Q·Kᵀ</i> 的计算与原始注意力公式并无差异：
+* naive模式，<i>Q·Kᵀ</i> 的计算与原始注意力公式并无差异：
 
 $$
 \begin{flalign*}
@@ -97,7 +97,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 \end{flalign*}
 $$
 
-absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X·Wᵀ<sub>kv_a</sub></i>，那么通过等式变换后 <i>W<sub>kv_b</sub></i> 就需要先与 <i>Q</i> 运算：
+* absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X·Wᵀ<sub>kv_a</sub></i>，那么通过等式变换后 <i>W<sub>kv_b</sub></i> 就需要先与 <i>Q</i> 运算：
 
 $$
 \begin{flalign*}
@@ -107,9 +107,9 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 \end{flalign*}
 $$
 
-上式中 <i>Q·W</i><sub>kv_b</sub></i> 对应的源码为：
+* 上式中 <i>Q·W</i><sub>kv_b</sub></i> 对应的源码为：  <br>
 
-<i>(X·Wᵀ<sub>kv_a</sub>)</i> 对应的源码为：
+* <i>(X·Wᵀ<sub>kv_a</sub>)</i> 对应的源码为：  <br>
 
 
 
