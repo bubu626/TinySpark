@@ -119,7 +119,7 @@ kv = self.wkv_a(x)
 #### 因此在数学上，naive和absorb的计算过程是等价的。
 
 ### 2.2.2 性能对比
-为了对比资源开销和速度提升，先澄清符号含义  <br>
+#### 为了对比资源开销和速度提升，先澄清符号含义  <br>
 | 符号 | 含义 | 核心特性 |
 | :--- | :--- | :--- |
 | $b$ | batch size | 批大小 |
@@ -130,6 +130,15 @@ kv = self.wkv_a(x)
 | $d_{qk} = d_{qn} + d_{qr}$ | qk_head_dim | Query/Key 总维度 |
 | $d_v$ | v_head_dim | Value 维度 |
 | $r_{kv}$ | kv_lora_rank | 低秩核心维度（远小于 $h \cdot d_{qn}$） |
+#### 显存开销对比
+| 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
+| :--- | :--- | :--- | :--- |
+| 缓存张量 | `k_cache + v_cache` | `kv_cache + pe_cache` | - |
+| 张量形状 | `[b, s, h, d_qk]`<br/>`[b, s, h, d_v]` | `[b, s, r_kv]`<br/>`[b, s, d_qr]` | - |
+| 单 token 显存占用 | $h \cdot (d_{qk} + d_v)$ | $r_{kv} + d_{qr}$ | 约 10~15 倍 |
+| 整段序列总显存 | $b \cdot s \cdot h \cdot (d_{qk} + d_v)$ | $b \cdot s \cdot (r_{kv} + d_{qr})$ | 节省 90%+ |
+| 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
+#### 推理速度对比
 
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
