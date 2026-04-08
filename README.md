@@ -108,10 +108,15 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 $$
 
 #### 上式中 <i>Q·W</i><sub>kv_b</sub></i> 对应的源码为：  <br>
-
+```bash
+q_nope = torch.einsum("bshd,hdc->bshc", q_nope, wkv_b[:, :self.qk_nope_head_dim])
+```
 #### <i>(X·Wᵀ<sub>kv_a</sub>)</i> 对应的源码为：  <br>
+```bash
+kv = self.wkv_a(x)
+```
 
-
+#### 因此在数学上，naive和absorb的计算过程是等价的。
 
 
 ### 2.2.2 复杂度对比
