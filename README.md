@@ -119,33 +119,35 @@ kv = self.wkv_a(x)
 #### 因此在数学上，naive和absorb的计算过程是等价的。
 
 ### 2.2.2 性能对比
-#### 为了对比资源开销和速度提升，先澄清符号含义  <br>
+#### 为了对比资源开销和速度提升，先澄清符号含义  
 | 符号 | 含义 | 核心特性 |
 | :--- | :--- | :--- |
-| $b$ | batch size | 批大小 |
-| $s$ | 序列长度 seq_len | 长序列下主导性能 |
-| $h$ | n_local_heads | 本地注意力头数 |
-| $d_{qn}$ | qk_nope_head_dim | Query/Key 无位置编码维度 |
-| $d_{qr}$ | qk_rope_head_dim | Query/Key 旋转位置编码维度 |
-| $d_{qk} = d_{qn} + d_{qr}$ | qk_head_dim | Query/Key 总维度 |
-| $d_v$ | v_head_dim | Value 维度 |
-| $r_{kv}$ | kv_lora_rank | 低秩核心维度（远小于 $h \cdot d_{qn}$） |
+| $\boldsymbol{b}$ | batch size | 批大小 |
+| $\boldsymbol{s}$ | 序列长度 seq_len | 长序列下主导性能 |
+| $\boldsymbol{h}$ | n_local_heads | 本地注意力头数 |
+| $\boldsymbol{d_{qn}}$ | qk_nope_head_dim | Query/Key 无位置编码维度 |
+| $\boldsymbol{d_{qr}}$ | qk_rope_head_dim | Query/Key 旋转位置编码维度 |
+| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | qk_head_dim | Query/Key 总维度 |
+| $\boldsymbol{d_v}$ | v_head_dim | Value 维度 |
+| $\boldsymbol{r_{kv}}$ | kv_lora_rank | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
+
 #### 显存开销对比
 | 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
 | :--- | :--- | :--- | :--- |
-| 缓存张量 | k_cache + v_cache | kv_cache + pe_cache | - |
-| 张量形状 | [b, s, h, d_qk]<br/>[b, s, h, d_v] | [b, s, r_kv]<br/>[b, s, d_qr] | - |
-| 单 token 显存占用 | $h \cdot (d_{qk} + d_v)$ | $r_{kv} + d_{qr}$ | 约 10~15 倍 |
-| 整段序列总显存 | $b \cdot s \cdot h \cdot (d_{qk} + d_v)$ | $b \cdot s \cdot (r_{kv} + d_{qr})$ | 节省 90%+ |
+| 缓存张量 | $\boldsymbol{k_{cache} + v_{cache}}$ | $\boldsymbol{kv_{cache} + pe_{cache}}$ | - |
+| 张量形状 | $\boldsymbol{[b, s, h, d_{qk}]}$<br/>$\boldsymbol{[b, s, h, d_v]}$ | $\boldsymbol{[b, s, r_{kv}]}$<br/>$\boldsymbol{[b, s, d_{qr}]}$ | - |
+| 单 token 显存占用 | $\boldsymbol{h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{r_{kv} + d_{qr}}$ | 约 10~15 倍 |
+| 整段序列总显存 | $\boldsymbol{b \cdot s \cdot h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{b \cdot s \cdot (r_{kv} + d_{qr})}$ | 节省 90%+ |
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
+
 #### 推理速度对比
 | 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
-| $\boldsymbol{Q \cdot K}$ 相似度计算 | $2bs^2hd_{qk}$ | $2bs^2h(r_{kv} + d_{qr})$ | 大幅降低 |
-| $\boldsymbol{Score \cdot V}$ 加权输出 | $2bs^2hd_v$ | $2bs^2hr_{kv}$ | 大幅降低 |
-| 总注意力 FLOPs | $2bs^2h(d_{qk} + d_v)$ | $2bs^2h(r_{kv} + d_{qr})$ | 降低一个量级 |
-| 时间复杂度 | $O(s^2hd_{qk})$ | $O(s^2hr_{kv})$ | 复杂度系数显著减小 |
-| 长序列性能 | 随 $s^2$ 快速爆炸 | 增长平缓，适合长文本 | 长序列优势极大 |
+| $\boldsymbol{Q \cdot K}$ 相似度计算 | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 大幅降低 |
+| $\boldsymbol{Score \cdot V}$ 加权输出 | $\boldsymbol{2bs^2hd_v}$ | $\boldsymbol{2bs^2hr_{kv}}$ | 大幅降低 |
+| 总注意力 FLOPs | $\boldsymbol{2bs^2h(d_{qk} + d_v)}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 降低一个量级 |
+| 时间复杂度 | $\boldsymbol{O(s^2hd_{qk})}$ | $\boldsymbol{O(s^2hr_{kv})}$ | 复杂度系数显著减小 |
+| 长序列性能 | 随 $\boldsymbol{s^2}$ 快速爆炸 | 增长平缓，适合长文本 | 长序列优势极大 |
 
 ### 2.2.3 使用场景
 ## 2.3 kv_cache如何工作
