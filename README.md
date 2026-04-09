@@ -78,10 +78,10 @@ $$
 ##### 先澄清一下各矩阵的形状，以检查推导是否正确：  <br>
 | 符号 | 形状 |
 | :--- | :--- |
-| $X$ | $[b, s, dim]$ |
-| $Q$ | $[b, s, qk_dim]$ |
-| $W_{kv_a}$ | $[kv_rank，dim]$ |
-| $W_{kv_b}$ | $[qk_dim，kv_rank]$ |
+| $X$ | [b, s, dim] |
+| $Q$ | [b, s, qk_dim] |
+| $W_{kv_a}$ | [kv_rank，dim] |
+| $W_{kv_b}$ | [qk_dim，kv_rank] |
 
 说明：kv_rank 表示将语义压缩到一个小维度，qk_dim 表示投影后的 q 和 k 的语义维度。
 
