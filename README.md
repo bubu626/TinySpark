@@ -64,9 +64,10 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 
 # 2 DeepSeek-V3源码特性解读
 ## 2.1 MLA的实现
-## 2.2 naive和absorb的区别
-### 2.2.1 公式等价性
-#### 原始注意力公式：
+### 2.1.1 多头潜在注意力的原理
+### 2.1.2 naive和absorb的区别
+#### 2.1.2.1 公式等价性
+##### 原始注意力公式：
 
 $$
 \begin{flalign*}
@@ -74,14 +75,14 @@ Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
 \end{flalign*}
 $$
 
-#### 先澄清一下各矩阵的形状，以检查推导是否正确：  <br>
+##### 先澄清一下各矩阵的形状，以检查推导是否正确：  <br>
 <i>X</i>形状：[b, s, dim]  <br>
 <i>Q</i>形状：[b, s, qk_dim]  <br>
 <i>W<sub>kv_a</sub></i>形状：[kv_rank，dim]  <br>
 <i>W<sub>kv_b</sub></i>形状：[qk_dim，kv_rank]  <br>
 说明：kv_rank标识语义压缩到一个小维度，qk_dim表示投影后的q和k的语义维度。  <br>
 
-#### 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>KV</i> 的压缩存储上，仅需对<i>K</i>的处理进行说明。在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
+##### 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>KV</i> 的压缩存储上，仅需对<i>K</i>的处理进行说明。在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
 
 $$
 \begin{flalign*}
@@ -89,7 +90,7 @@ K &= X \cdot W_{kv_a}^T \cdot W_{kv_b}^T \\
 \end{flalign*}
 $$
 
-#### naive模式，<i>Q·Kᵀ</i> 的计算与原始注意力公式并无差异：
+##### naive模式，<i>Q·Kᵀ</i> 的计算与原始注意力公式并无差异：
 
 $$
 \begin{flalign*}
@@ -97,7 +98,7 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 \end{flalign*}
 $$
 
-#### absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X·Wᵀ<sub>kv_a</sub></i>，那么通过等式变换后 <i>W<sub>kv_b</sub></i> 就需要先与 <i>Q</i> 运算：
+##### absorb模式，节省内存提升效率的关键在于缓存的是压缩后的 <i>K</i>，即缓存的是 <i>X·Wᵀ<sub>kv_a</sub></i>，那么通过等式变换后 <i>W<sub>kv_b</sub></i> 就需要先与 <i>Q</i> 运算：
 
 $$
 \begin{flalign*}
@@ -107,19 +108,19 @@ Q \cdot K^T &= Q \cdot (X \cdot W_{kv_a}^T \cdot W_{kv_b}^T)^T \\
 \end{flalign*}
 $$
 
-#### 上式中 <i>Q·W</i><sub>kv_b</sub></i> 对应的源码为：  <br>
+##### 上式中 <i>Q·W</i><sub>kv_b</sub></i> 对应的源码为：  <br>
 ```bash
 q_nope = torch.einsum("bshd,hdc->bshc", q_nope, wkv_b[:, :self.qk_nope_head_dim])
 ```
-#### <i>(X·Wᵀ<sub>kv_a</sub>)</i> 对应的源码为：  <br>
+##### <i>(X·Wᵀ<sub>kv_a</sub>)</i> 对应的源码为：  <br>
 ```bash
 kv = self.wkv_a(x)
 ```
 
-#### 因此在数学上，naive和absorb的计算过程是等价的。
+##### 因此在数学上，naive和absorb的计算过程是等价的。
 
-### 2.2.2 性能对比
-#### 为了对比资源开销和速度提升，先澄清符号含义  
+#### 2.1.2.2 性能对比
+##### 为了对比资源开销和速度提升，先澄清符号含义  
 | 符号 | 含义 | 核心特性 |
 | :--- | :--- | :--- |
 | $\boldsymbol{b}$ | batch size | 批大小 |
@@ -131,7 +132,7 @@ kv = self.wkv_a(x)
 | $\boldsymbol{d_v}$ | v_head_dim | Value 维度 |
 | $\boldsymbol{r_{kv}}$ | kv_lora_rank | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
 
-#### 显存开销对比
+##### 显存开销对比
 | 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
 | :--- | :--- | :--- | :--- |
 | 缓存张量 | $\boldsymbol{k_{cache} + v_{cache}}$ | $\boldsymbol{kv_{cache} + pe_{cache}}$ | - |
@@ -140,7 +141,7 @@ kv = self.wkv_a(x)
 | 整段序列总显存 | $\boldsymbol{b \cdot s \cdot h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{b \cdot s \cdot (r_{kv} + d_{qr})}$ | 节省 90%+ |
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
 
-#### 推理速度对比
+##### 推理速度对比
 | 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
 | $\boldsymbol{Q \cdot K}$ 相似度计算 | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 大幅降低 |
@@ -149,9 +150,9 @@ kv = self.wkv_a(x)
 | 时间复杂度 | $\boldsymbol{O(s^2hd_{qk})}$ | $\boldsymbol{O(s^2hr_{kv})}$ | 复杂度系数显著减小 |
 | 长序列性能 | 随 $\boldsymbol{s^2}$ 快速爆炸 | 增长平缓，适合长文本 | 长序列优势极大 |
 
-### 2.2.3 使用场景
+#### 2.1.2.3 使用场景
 通过本节的的分析可知，naive和absorb的计算过程在数学上是等价的，仅在张量的计算顺序上做了调整。如果该调整不存在硬件适配、计算精度差异问题，理论上预训练和推理都应该使用absorb模式。
-## 2.3 kv_cache如何工作
+### 2.1.3 kv_cache如何工作
 ## 2.4 RoPE在V3中的实现
 ## 2.5 MoE工作原理(无辅助损失负载均衡策略)
 ## 2.6 多GPU分片原理
