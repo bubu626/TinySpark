@@ -157,8 +157,8 @@ kv = self.wkv_a(x)
 ### 2.1.2 什么是低秩压缩
 2.1.1.1小节中的<i>W<sub>kv_a</sub></i>即为kv的低秩压缩权重，把<i>kv</i>的维度从<i>dim</i>降为<i>(kv_lora_rank + qk_rope_head_dim)</i>
 ### 2.1.3 kv_cache如何节省显存
-通过2.1.1.1小节可知naive模式全量记忆了kv，absorb模式通过存储压缩后的kv来节省显存：
-首先不论模式是什么，都会执行
+通过2.1.1.1小节可知naive模式全量记忆了kv，absorb模式通过存储压缩后的kv来节省显存。 <br>
+在MLA的forward函数中，首先不论模式是什么，都会执行
 ```bash
 kv = self.wkv_a(x)
 ```
