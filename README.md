@@ -155,7 +155,22 @@ kv = self.wkv_a(x)
 #### 2.1.1.3 使用场景
 通过本节的的分析可知，naive和absorb的计算过程在数学上是等价的，仅在张量的计算顺序上做了调整。如果该调整不存在硬件适配、计算精度差异问题，理论上预训练和推理都应该使用absorb模式。
 ### 2.1.2 什么是低秩压缩
+2.1.1.1小节中的<i>W<sub>kv_a</sub></i>即为kv的低秩压缩权重，把<i>kv</i>的维度从<i>dim</i>降为<i>(kv_lora_rank + qk_rope_head_dim)</i>
 ### 2.1.3 kv_cache如何节省显存
+通过2.1.1.1小节可知naive模式全量记忆了kv，absorb模式通过存储压缩后的kv来节省显存：
+首先不论模式是什么，都会执行
+```bash
+kv = self.wkv_a(x)
+```
+在absorb模式中，先进行了
+```bash
+self.kv_cache[:bsz, start_pos:end_pos] = self.kv_norm(kv)
+```
+然后再进行注意力分数的计算
+```bash
+scores = (torch.einsum("bshc,btc->bsht", q_nope, self.kv_cache[:bsz, :end_pos]) +
+                      torch.einsum("bshr,btr->bsht", q_pe, self.pe_cache[:bsz, :end_pos])) * self.softmax_scale
+```
 ### 2.1.4 RoPE解耦
 ## 2.2 RoPE在V3中的实现
 ## 2.3 MoE工作原理(无辅助损失负载均衡策略)
