@@ -62,8 +62,14 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 
 ## 1.4 模型问答
 
+## 1.5 源码阅读指引
+此处列出看源码的函数顺序
+
 # 2 DeepSeek-V3源码特性解读
+##### 本章节讲解DeepSeek-V3的MLA、MoE等模块实现细节，需要读者已经了解transformer基本机构。如果你不了解transformer基本机构，直接顺着代码阅读，每一行详细的注释，看到对应章节可以再回到此处。
 ## 2.1 MLA的特性
+##### MLA = MHA + kv低秩缓存 + RoPE分离
+##### 源码中的naive模式即原生的MHA，absorb模式包含了kv低秩缓存部分
 ### 2.1.1 naive和absorb的区别
 #### 2.1.1.1 公式等价性
 ##### 原始注意力公式：
