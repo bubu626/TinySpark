@@ -187,10 +187,18 @@ RoPE以绝对位置编码的形式，实现相对位置编码的效果。具有�
 self.wkv_a = Linear(self.dim, self.kv_lora_rank + self.qk_rope_head_dim)
 ```
 
-## 2.2 RoPE在V3中的实现
-## 2.3 MoE工作原理(无辅助损失负载均衡策略)
-## 2.4 多Token预测原理(MTP)
-## 2.5 多GPU分片原理
+## 2.2 MoE工作原理(无辅助损失负载均衡策略)
+### 2.2.1 什么是Expert
+对比源码可知，与<i>MLP</i>相比<i>Expert</i>仅是没有分片，没有分片的原因是初始化时的<i>inter_dim</i>不一样，<i>moe_inter_dim</i>远小于<i>FFN</i>默认的<i>inter_dim</i>，因此<i>Expert</i>是一个小型的<i>MLP</i>。
+(./images/logo.png)
+
+### 2.2.2 什么是Gate
+由上一个小节可知，MoE中的Expert就是小型MLP，细化则产生分工，意味着一个token将只能激活部分Expert，Gate功能就是控制当前token要路由到哪些Expert上。
+
+### 2.2.3 什么是多专家无损失负载均衡
+
+## 2.3 多Token预测原理(MTP)
+## 2.4 其他重点代码阅读指引
 
 # 3 如何进行模型创新
 ## 3.1 示例1：超参数调整
