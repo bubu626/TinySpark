@@ -178,6 +178,15 @@ scores = (torch.einsum("bshc,btc->bsht", q_nope, self.kv_cache[:bsz, :end_pos]) 
                       torch.einsum("bshr,btr->bsht", q_pe, self.pe_cache[:bsz, :end_pos])) * self.softmax_scale
 ```
 ### 2.1.4 RoPE解耦
+RoPE以绝对位置编码的形式，实现相对位置编码的效果。具有两个特性： <br>
+1、通过对指定维度旋转来实现绝对位置编码的形式。 <br>
+2、旋转的操作实现了相对位置编码的效果。 <br>
+如果对RoPE缩放就引入了非线性变换，相当于变成了GPT-1和BERT使用过的学习型位置嵌入，破坏了RoPE的设计初衷，也将失去上面两个特性。
+因此位置部分没有缩放，这就是源码中<i>wkv_a</i>的输出维度为什么是<i>kv_lora_rank + qk_rope_head_dim</i>
+```bash
+self.wkv_a = Linear(self.dim, self.kv_lora_rank + self.qk_rope_head_dim)
+```
+
 ## 2.2 RoPE在V3中的实现
 ## 2.3 MoE工作原理(无辅助损失负载均衡策略)
 ## 2.4 多Token预测原理(MTP)
