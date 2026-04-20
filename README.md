@@ -196,8 +196,7 @@ self.wkv_a = Linear(self.dim, self.kv_lora_rank + self.qk_rope_head_dim)
 由上一个小节可知，MoE中的Expert就是小型MLP，细化则产生分工，意味着一个token将只能激活部分Expert，Gate功能就是控制当前token要路由到哪些Expert上。
 
 ### 2.2.3 什么是无损失专家负载均衡
-通过本章前两个小节可以认识到专家如果想起作用，分化是必不可少的，而商业级模型专家数量达到几百个，如果自然分化可能出现“马太效应”，即部分专家总是被选中，而部分专家被“饿死”。 <br>
-先看实现： <br>
+通过本章前两个小节可以认识到专家如果想起作用，分化是必不可少的，而商业级模型专家数量达到几百个，如果自然分化可能出现“马太效应”，即部分专家总是被选中，而部分专家被“饿死”。先看实现： <br>
 ```bash
 # Gate初始化bias为0，无需赋具体数值，bias是不产生梯度的
 self.bias = nn.Parameter(torch.empty(args.n_routed_experts)) if self.dim == 7168 else None
@@ -214,7 +213,9 @@ if self.n_groups > 1:
     else:
         group_scores = scores.topk(2, dim=-1)[0].sum(dim=-1)
 ```
-### 2.2.4 MoE为什么有效为什么有效
+#### 2.2.3.1 无损失负载均衡和传统的aux损失的区别是什么？
+
+#### 2.2.3.2 真的需要显示做专家的负载均衡吗？
 
 ## 2.3 多Token预测原理(MTP)
 ## 2.4 其他重点代码阅读指引
