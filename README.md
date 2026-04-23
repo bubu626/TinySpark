@@ -190,7 +190,7 @@ self.wkv_a = Linear(self.dim, self.kv_lora_rank + self.qk_rope_head_dim)
 ## 2.2 MoE工作原理(无辅助损失负载均衡策略)
 ### 2.2.1 什么是Expert
 对比源码可知，与<i>MLP</i>相比<i>Expert</i>仅是没有分片，没有分片的原因是初始化时的<i>inter_dim</i>不一样，<i>moe_inter_dim</i>远小于<i>FFN</i>默认的<i>inter_dim</i>，因此<i>Expert</i>是一个小型的<i>MLP</i>。
-(./images/ExpertVSMLP.png)
+![ExpertVSMLP](./images/ExpertVSMLP.png)
 
 ### 2.2.2 什么是Gate
 由上一个小节可知，MoE中的Expert就是小型MLP，细化则产生分工，意味着一个token将只能激活部分Expert，Gate功能就是控制当前token要路由到哪些Expert上。
@@ -226,7 +226,7 @@ self.bias = nn.Parameter(torch.empty(args.n_routed_experts)) if self.dim == 7168
 ## 2.3 多Token预测原理(MTP)
 DeepSeek-V3的开源代码中未包含MTP，MTP目的是提升推理速度。大模型生成文本的速度瓶颈是模型前向推理(执行forward)的次数，而非单次计算量。因此如果能一次生成多个token就可以数倍加快推理速度。MTP(Multi-Token Prediction)就是模型单次前向推理，直接生成 K 个连续的 Token（K=2/4/8 等）。<br>
 ### 2.3.1 MTP预训练流程
-[mtp_pretrain](./images/mtp_pretrain.png)
+![mtp_pretrain](./images/mtp_pretrain.png)
 ### 2.3.2 MTP推理流程
 # 3 如何进行模型创新
 ## 3.1 示例1：超参数调整
