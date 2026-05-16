@@ -227,10 +227,11 @@ self.bias = nn.Parameter(torch.empty(args.n_routed_experts)) if self.dim == 7168
 DeepSeek-V3的开源代码中未包含MTP，MTP目的是提升推理速度。大模型生成文本的速度瓶颈是模型前向推理(执行forward)的次数，而非单次计算量。因此如果能一次生成多个token就可以数倍加快推理速度。MTP(Multi-Token Prediction)就是模型单次前向推理，直接生成 K 个连续的 Token（K=2/4/8 等）。<br>
 ### 2.3.1 MTP预训练流程
 ![mtp_pretrain](./images/mtp_pretrain.png)
-首先注意到
+要一次性预测k个token，则mtp模块数量是k-1，因为主模块也会预测一个token。一个MTP模块是上图中红框部分，嵌入层和输出头与主模型是共享的。那么我们可以发现MTP模块的入参有两部分，分别是上一个模块的隐藏状态，以及本模块接收的原始样本输入。以下举两个例子说明这两种输入的内容。
+例子一：主模型预测token2，mtp_1预测token2，mtp_2预测token3
 ![mtp_token234](./images/mtp_token234.png)
+例子二：主模型预测token3，mtp_1预测token4，mtp_2预测token5
 ![mtp_token345](./images/mtp_token345.png)
-当我第一次听到MTP时，我以为就是多加了
 ### 2.3.2 MTP推理流程
 # 3 如何进行模型创新
 ## 3.1 示例1：超参数调整
