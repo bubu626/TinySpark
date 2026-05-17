@@ -274,7 +274,14 @@ parser.add_argument("--beta_slow", type=int, default=1, help="beta_slow=1")
 parser.add_argument("--mscale", type=float, default=1., help="mscale=1.")
 ```
 ## 3.2 示例2：Dropout的引入/消除
-层间调整项。
+层间调整项。对于小模型而言，一定的Dropout应该还是有用处的，但是增减的时候还是要理解在对什么做Dropout，有没有对同一个要素Dropout多次。
+```bash
+# Dropout相关参数
+embedding_dropout: float = 0.1  # 词嵌入的dropout率，防止模型对特定的词向量表示过拟合
+attention_dropout: float = 0.1  # 注意力权重的dropout率，对注意力分数进行Softmax归一化之后、与Value矩阵相乘之前添加Dropout。它会随机丢弃一些注意力头中的特定连接，防止注意力机制过度依赖于某些特定的上下文位置导致过拟合。
+# ffn_dropout: float = 0.1  # 隐藏层的dropout率，两层线性变换之间（通常是激活函数之后）添加Dropout。这是防止模型在复杂的非线性变换中记住训练数据。
+residual_dropout: float = 0.1  # 残差连接的dropout率，子层输出（如注意力输出或FFN输出）加到主分支之前，对该输出进行Dropout。这有助于缓解深层网络中的过拟合
+```
 ## 3.3 示例3：增加aux专家负载均衡
 层内调整项。
 ## 3.4 示例4：解码策略调整
