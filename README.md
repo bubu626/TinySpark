@@ -229,12 +229,15 @@ DeepSeek-V3的开源代码中未包含MTP，MTP目的是提升推理速度。大
 ![mtp_pretrain](./images/mtp_pretrain.png)
 要一次性预测k个token，则mtp模块数量是k-1，因为主模块也会预测一个token。一个MTP模块是上图中红框部分，嵌入层和输出头与主模型是共享的。那么我们可以发现MTP模块的入参有两部分，分别是上一个模块的隐藏状态，以及本模块接收的原始样本输入。以下举两个例子说明这两种输入的内容。
 ### 2.3.2 MTP预测示例一
-例子一：主模型预测token2，mtp_1预测token2，mtp_2预测token3
+例子一：主模型预测token2，mtp_1预测token2，mtp_2预测token3 <br>
+此时mtp_1模块的第一路输入从主模型接收token1的隐藏状态，第二路输入从原始样本接收token2的词嵌入，二者分别归一化后进行融合，来预测token3。这样mtp_1就与主模块产生了因果链，不用重新计算token1的词嵌入了。<br>
+同理mtp_2的第一路输入从mtp_1接收token1、token2的信息，第二路输入从原始样本接收token3的词嵌入，二者分别归一化后进行融合，来预测token4。因果链就这样传递下去，每个mtp模块预测具体某个token时，两路输入都是一样的逻辑。
 ![mtp_token234](./images/mtp_token234.png)
+这是第一个token的预测，比较特殊，假如主模型正在预测任意一个位置的token，流程还一样吗？看下一个例子：
 ### 2.3.3 MTP预测示例二
 例子二：主模型预测token3，mtp_1预测token4，mtp_2预测token5
 ![mtp_token345](./images/mtp_token345.png)
-
+此时mtp_1模块的第一路输入从主模型接收token1、token2的隐藏状态，第二路输入从原始样本接收token3的词嵌入，二者分别归一化后进行融合，来预测token4。然后mtp_2从mtp_1获取token1、token2、token3的隐藏状态，再从样本中获取token4的词嵌入，就可以预测token5。跟样例一的逻辑是一样的。
 # 3 如何进行模型创新
 ## 3.1 示例1：超参数调整
 预训练前调整项。
