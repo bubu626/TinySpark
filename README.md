@@ -240,7 +240,39 @@ DeepSeek-V3的开源代码中未包含MTP，MTP目的是提升推理速度。大
 此时mtp_1模块的第一路输入从主模型接收token1、token2的隐藏状态，第二路输入从原始样本接收token3的词嵌入，二者分别归一化后进行融合，来预测token4。然后mtp_2从mtp_1获取token1、token2、token3的隐藏状态，再从样本中获取token4的词嵌入，二者分别归一化后进行融合，就可以预测token5。可以看出，任意位置token的预测过程跟样例一的逻辑是一样的。
 # 3 如何进行模型创新
 ## 3.1 示例1：超参数调整
-预训练前调整项。
+预训练前调整项。通过调整超参数可以直接控制模型的规模、开启或关闭MoE、控制模型是“长瘦”还是“矮胖”等。 <br>
+在代码中每个参数我都进行了注释，每个参数的每处使用也进行超级无敌详细的用法说明。
+```bash
+parser.add_argument("--max_batch_size", type=int, default=32, help="max_batch_size=8")
+parser.add_argument("--original_seq_len", type=int, default=512, help="original_seq_len=4096")
+parser.add_argument("--max_seq_len", type=int, default=4096, help="max_seq_len=4096 * 4")
+parser.add_argument("--dtype", type=str, default="bf16", help="dtype=bf16")
+parser.add_argument("--vocab_size", type=int, default=6400, help="vocab_size=102400")
+parser.add_argument("--dim", type=int, default=768, help="dim=2048")
+parser.add_argument("--inter_dim", type=int, default=3072, help="inter_dim=10944")
+parser.add_argument("--moe_inter_dim", type=int, default=1408, help="moe_inter_dim=1408")
+parser.add_argument("--n_layers", type=int, default=12, help="n_layers=27")
+parser.add_argument("--n_dense_layers", type=int, default=12, help="n_dense_layers=1")
+parser.add_argument("--n_heads", type=int, default=12, help="n_heads=16")
+parser.add_argument("--n_routed_experts", type=int, default=8, help="n_routed_experts=64")
+parser.add_argument("--n_shared_experts", type=int, default=1, help="n_shared_experts=2")
+parser.add_argument("--n_activated_experts", type=int, default=3, help="n_activated_experts=6")
+
+parser.add_argument("--n_expert_groups", type=int, default=1, help="n_expert_groups=1")
+parser.add_argument("--n_limited_groups", type=int, default=1, help="n_limited_groups=1")
+parser.add_argument("--score_func", type=str, default="softmax", help="score_func=softmax")
+parser.add_argument("--route_scale", type=float, default=1., help="route_scale=1.")
+parser.add_argument("--q_lora_rank", type=int, default=0, help="q_lora_rank=0")
+parser.add_argument("--kv_lora_rank", type=int, default=512, help="kv_lora_rank=512")
+parser.add_argument("--qk_nope_head_dim", type=int, default=64, help="qk_nope_head_dim=128")
+parser.add_argument("--qk_rope_head_dim", type=int, default=32, help="qk_rope_head_dim=64")
+parser.add_argument("--v_head_dim", type=int, default=64, help="v_head_dim=128")
+parser.add_argument("--rope_theta", type=float, default=10000.0, help="rope_theta=10000.0")
+parser.add_argument("--rope_factor", type=float, default=8, help="rope_factor=40")
+parser.add_argument("--beta_fast", type=int, default=16, help="beta_fast=32")
+parser.add_argument("--beta_slow", type=int, default=1, help="beta_slow=1")
+parser.add_argument("--mscale", type=float, default=1., help="mscale=1.")
+```
 ## 3.2 示例2：Dropout的引入/消除
 层间调整项。
 ## 3.3 示例3：增加aux专家负载均衡
