@@ -31,8 +31,8 @@
 ---
 
 ## 📑 目录
-[1 快速开始](# 1 快速开始)
-  [1.1 拉取项目和数据集](## 1.1 拉取项目和数据集)
+[1 快速开始](#1 快速开始)
+  [1.1 拉取项目和数据集](##1.1 拉取项目和数据集)
 3. [Model Downloads](#3-model-downloads)
 4. [Evaluation Results](#4-evaluation-results)
 5. [Chat Website & API Platform](#5-chat-website--api-platform)
