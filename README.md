@@ -34,22 +34,6 @@
 - [1 快速开始](#1-快速开始)
   - [1.1 拉取项目和数据集](#11-拉取项目和数据集)
   - [1.2 执行预训练](#12-执行预训练)
-3. [Model Downloads](#3-model-downloads)
-4. [Evaluation Results](#4-evaluation-results)
-5. [Chat Website & API Platform](#5-chat-website--api-platform)
-6. [How to Run Locally](#6-how-to-run-locally)
-7. [License](#7-license)
-8. [Citation](#8-citation)
-9. [Contact](#9-contact)
-
-- [项目简介](#项目简介)
-  - [背景](#背景)
-  - [技术栈](#技术栈)
-- [部署教程](#部署教程)
-  - [环境配置](#环境配置)
-  - [运行项目](#运行项目)
-- [常见问题](#常见问题)
-- [联系我](#联系我)
 
 ---
 
