@@ -32,7 +32,7 @@
 
 ## 📑 目录
 - [1 快速开始](#1-快速开始)
-  - [1.1 拉取项目和数据集]([#1-1-拉取项目和数据集](https://github.com/bubu626/TinySpark/blob/main/README.md#11-%E6%8B%89%E5%8F%96%E9%A1%B9%E7%9B%AE%E5%92%8C%E6%95%B0%E6%8D%AE%E9%9B%86))
+  - [1.1 拉取项目和数据集](#1-1-拉取项目和数据集)
   - [1.2 执行预训练](#1-2-执行预训练)
 3. [Model Downloads](#3-model-downloads)
 4. [Evaluation Results](#4-evaluation-results)
