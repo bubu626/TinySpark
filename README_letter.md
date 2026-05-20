@@ -22,6 +22,5 @@
 <h1>联系方式</h1>
 项目地址：<a href="https://github.com/bubu">https://github.com/bubu</a> <br>
 QQ 交流群：1104262536 <br>
-![qqqun](./images/TinySpark交流群1群聊二维码-QQ.png)
-![wxqun](./images/TinySpark交流群1群聊二维码-微信.png) <br>
+
 ![mtp_pretrain](./images/mtp_pretrain.png)
