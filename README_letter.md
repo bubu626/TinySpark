@@ -20,7 +20,7 @@
 <p style="text-indent: 2em;">&emsp;&emsp;看客还是剑客，一念之间。</p>
 
 <h1>联系方式</h1>
-项目地址：<a href="https://github.com/bubu">https://github.com/bubu</a> <br>
+项目地址：<a href="https://github.com/bubu626/TinySpark">[https://github.com/bubu](https://github.com/bubu626/TinySpark)</a> <br>
 QQ 交流群：1104262536 <br>
 
 | QQ 交流群 | 微信交流群 |
