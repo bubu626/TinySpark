@@ -11,6 +11,8 @@
 [![GitHub Code License](https://img.shields.io/github/license/bubu626/TinySpark)](LICENSE)
 [![GitHub last commit](https://img.shields.io/github/last-commit/bubu626/TinySpark)](https://github.com/bubu626/TinySpark/commits/master)
 [![GitHub pull request](https://img.shields.io/badge/PRs-welcome-blue)](https://github.com/bubu626/TinySpark/pulls)
+[![WeChat](https://img.shields.io/badge/微信-07C160?style=for-the-badge&logo=wechat&logoColor=white)](./images/TinySpark交流群1群聊二维码-微信.png)
+[![QQ](https://img.shields.io/badge/QQ-12B7F5?style=for-the-badge&logo=tencentqq&logoColor=white)](./images/TinySpark交流群1群聊二维码-QQ.png)
 
 <br><br>
 
