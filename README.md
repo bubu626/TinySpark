@@ -338,7 +338,7 @@ residual_dropout: float = 0.1  # 残差连接的dropout率，子层输出（如�
 
 ```bibtex
 @misc{TinySpark,
-  title = {TinySpark: Tiny spark},
+  title = {TinySpark: Tiny Spark},
   author = {bubu626},
   year = {2026},
   url = {https://github.com/bubu626/TinySpark},
