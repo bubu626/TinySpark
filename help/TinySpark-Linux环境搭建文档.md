@@ -1,3 +1,5 @@
+https://www.ucloud.cn/site/active/gpu.html?cps_code=nU6Jgidy8SCvUYfm6ru12
+
 # 一 空服务器依赖安装
 
 ## 1、先换源提高下载速度（可选）
