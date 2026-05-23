@@ -1,7 +1,6 @@
 <div align="center">
 
 # <a href="[./README_letter.md](https://www.ucloud.cn/site/active/gpu.html?cps_code=nU6Jgidy8SCvUYfm6ru12)" style="text-decoration: none; border-bottom: none; color: #27ae60;">新用户注册后启用GPU服务器可进群领取10元返利</a>
-
 </div>
 
 
