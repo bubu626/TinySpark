@@ -3,6 +3,8 @@
 # <a href="[./README_letter.md](https://www.ucloud.cn/site/active/gpu.html?cps_code=nU6Jgidy8SCvUYfm6ru12)" style="text-decoration: none; border-bottom: none; color: #27ae60;">点击链接注册并使用低折扣云服务器，新用户可进群领取10元返利</a>
 </div>
 
+# 一 GPU云服务器选取
+点击上方链接跳转且注册之后，再次点击回跳转到云服务器选择界面，本项目在两个型号上进行过验证：
 
 # 一 空服务器依赖安装
 
