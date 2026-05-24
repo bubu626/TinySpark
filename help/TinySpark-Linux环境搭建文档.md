@@ -1,6 +1,6 @@
 <div align="center">
 
-# <a href="https://www.ucloud.cn/site/active/gpu.html?cps_code=nU6Jgidy8SCvUYfm6ru12" style="text-decoration: none; border-bottom: none; color: #27ae60;">点击链接注册并使用低折扣云服务器，新用户可进群领取10元返利</a>
+# <a href="https://www.ucloud.cn/site/active/gpu.html?cps_code=nU6Jgidy8SCvUYfm6ru12" style="text-decoration: none; border-bottom: none; color: #27ae60;">点击此处邀请链接注册成功后可使用低折扣云服务器，新用户可进群领取10元返利</a>
 ![ucloud_signup1](../images/ucloud_signup1.png)
 ![ucloud_signup2](../images/ucloud_signup2.png)
 </div>
