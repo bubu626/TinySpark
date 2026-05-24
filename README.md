@@ -108,12 +108,14 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 此处列出看源码的函数顺序
 
 # 2 DeepSeek-V3源码特性解读
-##### 本章节讲解DeepSeek-V3的MLA、MoE等模块实现细节，需要读者已经了解transformer基本机构。如果你不了解transformer基本机构，直接顺着代码阅读，每一行详细的注释，看到对应章节可以再回到此处。
+##### 本章节讲解DeepSeek-V3的MLA、MoE、MTP模块实现细节，需要读者已经了解transformer结构。如果你不了解transformer结构，按[1.5 源码阅读指引](#15-源码阅读指引)的顺序阅读，每一行都有详细的注释，看到MLA部分再回来结合本小节理解。
 ## 2.1 MLA的特性
 ##### MLA = MHA + kv低秩缓存 + RoPE分离
-##### 源码中的naive模式即原生的MHA，absorb模式包含了kv低秩缓存部分
+##### MLA的核心特性就是kv低秩缓存，RoPE分离是实现kv低秩缓存的过程中衍生的。
 ### 2.1.1 naive和absorb的区别
+在DeepSeek-V3官方代码中MLA的实现分为naive和absorb模式，naive模式就是原生的MHA，因此不对naive做过多讨论。推理时的kv低秩缓存仅存在于absorb模式，因此absorb就是MLA，不管是预训练还是微调都是用absorb模式。
 #### 2.1.1.1 公式等价性
+证明公式等价性是为了说明MHA和MLA的注意力计算是一致的，阐明MLA的合理性。
 ##### 原始注意力公式：
 
 $$
@@ -122,10 +124,10 @@ Attention(Q, K, V) &= softmax(\frac{Q \cdot K^T}{\sqrt{d_k}}) \cdot V \\
 \end{flalign*}
 $$
 
-##### 先澄清一下各矩阵的形状，以检查推导是否正确：  <br>
+##### 先澄清一下各矩阵的形状，用来检查推导是否正确： <br>
 | 符号 | 形状 |
 | :--- | :--- |
-| $X$ | [b, s, dim] |
+| $X$ | <i>[b, s, dim]</i> |
 | $Q$ | [b, s, qk_dim] |
 | $W_{kv_a}$ | [kv_rank，dim] |
 | $W_{kv_b}$ | [qk_dim，kv_rank] |
