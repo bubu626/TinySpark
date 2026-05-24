@@ -71,14 +71,18 @@
 
 # 1 快速开始
 ## 1.1 拉取项目和数据集
+* 如果你没有GPU，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
+* 如果你没有linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
+* 如果你需要安装linux环境或GPU驱动等，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
+
 * 克隆仓库、安装依赖
 ```bash
 git clone --depth 1 https://github.com/bubu626/TinySpark
 cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 ```
-* 如果你没有GPU，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
-* 如果你没有linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
-* 如果你需要安装linux环境或GPU驱动等，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
+
+* 拉取数据集文件
+从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载所需数据文件，并放入 `./dataset` 目录
 
 ## 1.2 执行预训练
 该命令首先删除旧的日志文件，创建新的日志文件记录预训练日志。setsid会挂起进程，因此退出终端不中断训练。
