@@ -82,8 +82,8 @@ cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/py
 * 拉取数据集文件：从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载所需数据文件，并放入 `./dataset` 目录
 
 ## 1.2 执行预训练
-该命令首先删除旧的日志文件，创建新的日志文件记录预训练日志。setsid会挂起进程，因此退出终端不中断训练。
-如果你已经连通了wandb可以在命令的pretrain_deepseek_v3.py后追加参数：--use_wandb。
+该命令会删除旧的日志文件，创建新的日志文件记录预训练日志；setsid会挂起进程，因此退出终端不中断训练。
+如果你已经连通了wandb可以在命令的pretrain_deepseek_v3.py后追加参数` --use_wandb`。
 ```bash
 rm -rf logs/single.log && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
 ```
