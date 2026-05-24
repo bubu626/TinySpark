@@ -3,14 +3,17 @@
 # <a href="https://www.ucloud.cn/site/active/gpu.html?cps_code=nU6Jgidy8SCvUYfm6ru12" style="text-decoration: none; border-bottom: none; color: #27ae60;">点击链接注册并使用低折扣云服务器，新用户可进群领取10元返利</a>
 </div>
 
-# 一 GPU云服务器选取
+# 1 GPU云服务器选取
 点击上方链接跳转且注册之后，再次点击链接回到云服务器选择界面，本项目作者使用的机型如下 <br>
 注意：Tesla T4效率很低，如果不是为了最低成本尝试分布式运行，不建议选择，推荐4090单卡或多卡 <br>
 ![ucloud_4090](../images/ucloud_4090.png)
 ![ucloud_t4](../images/ucloud_t4.png)
 建议选择Turing以上架构的显卡，即Tesla T4、30系、40系或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等
 
-# 一 空服务器依赖安装
+# 镜像选取
+
+
+# 3 空服务器依赖安装
 
 ## 1、先换源提高下载速度（可选）
 
