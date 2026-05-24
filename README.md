@@ -178,14 +178,14 @@ kv = self.wkv_a(x)
 | $\boldsymbol{b}$ | <i>batch size</i> | 批大小 |
 | $\boldsymbol{s}$ | 序列长度 <i>seq_len</i> | 长序列下主导性能 |
 | $\boldsymbol{h}$ | <i>n_local_heads</i> | 本地注意力头数 |
-| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | <i>Query</i>/<i>Key</i> 无位置编码维度 |
-| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | <i>Query</i>/<i>Key</i> 旋转位置编码维度 |
-| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim<i> | <i>Query</i>/<i>Key</i> 总维度 |
+| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | <i>Query/Key</i> 无位置编码维度 |
+| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | <i>Query/Key</i> 旋转位置编码维度 |
+| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim<i> | <i>Query/Key</i> 总维度 |
 | $\boldsymbol{d_v}$ | <i>v_head_dim</i> | <i>Value</i> 维度 |
 | $\boldsymbol{r_{kv}}$ | <i>kv_lora_rank</i> | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
 
 ##### 显存开销对比
-| 对比项 | <i>Naive</i> 模式 | <i>Absorb</i> 模式 | 优化倍数（估算） |
+| 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
 | :--- | :--- | :--- | :--- |
 | 缓存张量 | $\boldsymbol{k_{cache} + v_{cache}}$ | $\boldsymbol{kv_{cache} + pe_{cache}}$ | - |
 | 张量形状 | $\boldsymbol{[b, s, h, d_{qk}]}$<br/>$\boldsymbol{[b, s, h, d_v]}$ | $\boldsymbol{[b, s, r_{kv}]}$<br/>$\boldsymbol{[b, s, d_{qr}]}$ | - |
@@ -194,7 +194,7 @@ kv = self.wkv_a(x)
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
 
 ##### 推理速度对比
-| 计算步骤 | <i>Naive</i> 模式 FLOPs | <i>Absorb</i> 模式 FLOPs | 计算量差异 |
+| 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
 | $\boldsymbol{Q \cdot K}$ 相似度计算 | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 大幅降低 |
 | $\boldsymbol{Score \cdot V}$ 加权输出 | $\boldsymbol{2bs^2hd_v}$ | $\boldsymbol{2bs^2hr_{kv}}$ | 大幅降低 |
