@@ -115,7 +115,7 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ### 2.1.1 naive和absorb的区别
 在DeepSeek-V3官方代码中MLA的实现分为naive和absorb模式，naive模式就是原生的MHA，因此不对naive做过多讨论。推理时的kv低秩缓存仅存在于absorb模式，因此absorb就是MLA，不管是预训练还是微调都是用absorb模式。
 #### 2.1.1.1 公式等价性
-证明公式等价性是为了说明MHA和MLA的注意力计算是一致的，阐明MLA的合理性。
+证明公式等价性是为了说明MHA和MLA的注意力计算步骤是一致的，阐明MLA的合理性。
 ##### 原始注意力公式：
 
 $$
@@ -132,9 +132,9 @@ $$
 | $W_{kv_a}$ | [<i>**kv_rank**，dim</i>] |
 | $W_{kv_b}$ | [<i>qk_dim，**kv_rank**</i>] |
 
-说明：<i>kv_rank</i> 表示将语义压缩到一个小维度，<i>qk_dim</i> 表示投影后的 <i>q</i> 和 <i>k</i> 的语义维度。代码实现层面会更复杂一些，简写不影响理解。
+说明：<i>**kv_rank**</i> 表示将语义压缩到一个小维度，<i>qk_dim</i> 表示投影后的 <i>q</i> 和 <i>k</i> 的语义维度。代码实现层面会更复杂一些，简写不影响理解。
 
-##### 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>KV</i> 的压缩存储上，仅需对<i>K</i>的处理进行说明。在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
+##### 从原始注意力公式出发，两种模式的实现差异仅体现在对 <i>KV</i> 的压缩存储上，KV压缩逻辑一致，因此仅对<i>K</i>的处理进行说明。在代码实现中，<i>K</i> 的计算使用了两个权重矩阵 <i>W<sub>kv_a</sub></i> 和 <i>W<sub>kv_b</sub></i>，其中 <i>W<sub>kv_a</sub></i> 叫作“压缩矩阵”， <i>W<sub>kv_b</sub></i> 叫作“解压矩阵”。点（·）符号表示矩阵乘法：
 
 $$
 \begin{flalign*}
@@ -169,23 +169,23 @@ q_nope = torch.einsum("bshd,hdc->bshc", q_nope, wkv_b[:, :self.qk_nope_head_dim]
 kv = self.wkv_a(x)
 ```
 
-##### 因此在数学上，naive和absorb的计算过程是等价的。
+##### 因此在数学上，<i>naive</i>和<i>absorb</i>的计算过程是等价的。
 
 #### 2.1.1.2 性能对比
 ##### 为了对比资源开销和速度提升，先澄清符号含义  
 | 符号 | 含义 | 核心特性 |
 | :--- | :--- | :--- |
-| $\boldsymbol{b}$ | batch size | 批大小 |
-| $\boldsymbol{s}$ | 序列长度 seq_len | 长序列下主导性能 |
-| $\boldsymbol{h}$ | n_local_heads | 本地注意力头数 |
-| $\boldsymbol{d_{qn}}$ | qk_nope_head_dim | Query/Key 无位置编码维度 |
-| $\boldsymbol{d_{qr}}$ | qk_rope_head_dim | Query/Key 旋转位置编码维度 |
-| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | qk_head_dim | Query/Key 总维度 |
-| $\boldsymbol{d_v}$ | v_head_dim | Value 维度 |
-| $\boldsymbol{r_{kv}}$ | kv_lora_rank | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
+| $\boldsymbol{b}$ | <i>batch size</i> | 批大小 |
+| $\boldsymbol{s}$ | 序列长度 <i>seq_len</i> | 长序列下主导性能 |
+| $\boldsymbol{h}$ | <i>n_local_heads</i> | 本地注意力头数 |
+| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | <i>Query</i>/<i>Key</i> 无位置编码维度 |
+| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | <i>Query</i>/<i>Key</i> 旋转位置编码维度 |
+| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim<i> | <i>Query</i>/<i>Key</i> 总维度 |
+| $\boldsymbol{d_v}$ | <i>v_head_dim</i> | <i>Value</i> 维度 |
+| $\boldsymbol{r_{kv}}$ | <i>kv_lora_rank</i> | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
 
 ##### 显存开销对比
-| 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
+| 对比项 | <i>Naive</i> 模式 | <i>Absorb</i> 模式 | 优化倍数（估算） |
 | :--- | :--- | :--- | :--- |
 | 缓存张量 | $\boldsymbol{k_{cache} + v_{cache}}$ | $\boldsymbol{kv_{cache} + pe_{cache}}$ | - |
 | 张量形状 | $\boldsymbol{[b, s, h, d_{qk}]}$<br/>$\boldsymbol{[b, s, h, d_v]}$ | $\boldsymbol{[b, s, r_{kv}]}$<br/>$\boldsymbol{[b, s, d_{qr}]}$ | - |
@@ -194,7 +194,7 @@ kv = self.wkv_a(x)
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
 
 ##### 推理速度对比
-| 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
+| 计算步骤 | <i>Naive</i> 模式 FLOPs | <i>Absorb</i> 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
 | $\boldsymbol{Q \cdot K}$ 相似度计算 | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 大幅降低 |
 | $\boldsymbol{Score \cdot V}$ 加权输出 | $\boldsymbol{2bs^2hd_v}$ | $\boldsymbol{2bs^2hr_{kv}}$ | 大幅降低 |
