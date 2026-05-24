@@ -93,7 +93,7 @@ tail -200f logs/single.log
 ```
 
 ## 1.3 执行SFT微调
-单卡SFT命令
+单卡SFT命令。同样会先删除旧的日志文件。
 ```bash
 rm -rf logs/single-sft.log && setsid python -u pretrain_deepseek_v3.py --sft_switch >> logs/single-sft.log 2>&1
 ```
