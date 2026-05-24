@@ -71,9 +71,7 @@
 
 # 1 快速开始
 ## 1.1 拉取项目和数据集
-* 如果你没有GPU，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
-* 如果你没有linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
-* 如果你需要安装linux环境或GPU驱动等，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
+* 如果你没有GPU或linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
 
 * 克隆仓库、安装依赖
 ```bash
