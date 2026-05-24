@@ -10,9 +10,9 @@
 注意：Tesla T4效率很低，如果不是为了最低成本尝试分布式运行，不建议选择，推荐4090单卡或多卡 <br>
 ![ucloud_4090](../images/ucloud_4090.png)
 ![ucloud_t4](../images/ucloud_t4.png)
-建议选择Turing以上架构的显卡，即Tesla T4、30系、40系或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等
+建议选择Turing以上架构的显卡，即Tesla T4、30系、40系或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等。
 
-# 镜像选取
+# 2 镜像选取
 
 
 # 3 空服务器依赖安装
