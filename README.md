@@ -175,14 +175,14 @@ kv = self.wkv_a(x)
 ##### 为了对比资源开销和速度提升，先澄清符号含义  
 | 符号 | 含义 | 默认值 | 特性 |
 | :--- | :--- | :--- | :--- |
-| $\boldsymbol{b}$ | <i>batch size</i> | 9 | 批大小 |
-| $\boldsymbol{s}$ | 序列长度 <i>seq_len</i> | 9 | 长序列下主导性能 |
-| $\boldsymbol{h}$ | <i>n_local_heads</i> | 9 | 本地注意力头数 |
-| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | 9 | <i>Query/Key</i> 无位置编码维度 |
-| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | 9 | <i>Query/Key</i> 旋转位置编码维度 |
-| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim</i> | 9 | <i>Query/Key</i> 总维度 |
-| $\boldsymbol{d_v}$ | <i>v_head_dim</i> | 9 | <i>Value</i> 维度 |
-| $\boldsymbol{r_{kv}}$ | <i>kv_lora_rank</i> | 9 | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
+| $\boldsymbol{b}$ | <i>batch size</i> | 8 | 批大小 |
+| $\boldsymbol{s}$ | 序列长度 <i>seq_len</i> | 16384 | 长序列下主导性能 |
+| $\boldsymbol{h}$ | <i>n_local_heads</i> | 16 | 本地注意力头数 |
+| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | 128 | <i>Query/Key</i> 无位置编码维度 |
+| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | 64 | <i>Query/Key</i> 旋转位置编码维度 |
+| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim</i> | 192 | <i>Query/Key</i> 总维度 |
+| $\boldsymbol{d_v}$ | <i>v_head_dim</i> | 128 | <i>Value</i> 维度 |
+| $\boldsymbol{r_{kv}}$ | <i>kv_lora_rank</i> | 512 | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
 
 ##### 显存开销对比
 | 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
