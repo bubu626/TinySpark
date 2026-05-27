@@ -189,7 +189,7 @@ kv = self.wkv_a(x)
 | :--- | :--- | :--- | :--- |
 | 缓存张量 | $\boldsymbol{k_{cache} + v_{cache}}$ | $\boldsymbol{kv_{cache} + pe_{cache}}$ | - |
 | 张量形状 | $\boldsymbol{[b, s, h, d_{qk}]}$<br/>$\boldsymbol{[b, s, h, d_v]}$ | $\boldsymbol{[b, s, r_{kv}]}$<br/>$\boldsymbol{[b, s, d_{qr}]}$ | - |
-| 单 token 显存占用 | $\boldsymbol{h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{r_{kv} + d_{qr}}$ | 约 10~15 倍 |
+| 单 token 显存占用 | $\boldsymbol{h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{r_{kv} + d_{qr}}$ | 10 倍左右 |
 | 整段序列总显存 | $\boldsymbol{b \cdot s \cdot h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{b \cdot s \cdot (r_{kv} + d_{qr})}$ | 节省 90%+ |
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
 
