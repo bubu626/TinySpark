@@ -113,7 +113,7 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ##### MLA = MHA + kv低秩缓存 + RoPE分离
 ##### MLA的核心特性就是kv低秩缓存，RoPE分离是实现kv低秩缓存的过程中衍生的。
 ### 2.1.1 naive和absorb的区别
-在DeepSeek-V3官方代码中MLA的实现分为naive和absorb模式，naive模式就是原生的MHA，因此不对naive做过多讨论。推理时的kv低秩缓存仅存在于absorb模式，因此absorb就是MLA，不管是预训练还是微调都是用absorb模式。
+在DeepSeek-V3官方代码中MLA的实现分为naive和absorb模式，naive模式就是原生的MHA，因此不对naive做过多讨论。推理时的kv低秩缓存仅存在于absorb模式，因此absorb就是MLA，naive跟MLA没关系，不管是预训练还是微调都是用absorb模式。
 #### 2.1.1.1 公式等价性
 证明公式等价性是为了说明MHA和MLA的注意力计算步骤是一致的，阐明MLA的合理性。
 ##### 原始注意力公式：
@@ -173,16 +173,16 @@ kv = self.wkv_a(x)
 
 #### 2.1.1.2 性能对比
 ##### 为了对比资源开销和速度提升，先澄清符号含义  
-| 符号 | 含义 | 特性 |
-| :--- | :--- | :--- |
-| $\boldsymbol{b}$ | <i>batch size</i> | 批大小 |
-| $\boldsymbol{s}$ | 序列长度 <i>seq_len</i> | 长序列下主导性能 |
-| $\boldsymbol{h}$ | <i>n_local_heads</i> | 本地注意力头数 |
-| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | <i>Query/Key</i> 无位置编码维度 |
-| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | <i>Query/Key</i> 旋转位置编码维度 |
-| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim<i> | <i>Query/Key</i> 总维度 |
-| $\boldsymbol{d_v}$ | <i>v_head_dim</i> | <i>Value</i> 维度 |
-| $\boldsymbol{r_{kv}}$ | <i>kv_lora_rank</i> | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
+| 符号 | 含义 | 默认值 | 特性 |
+| :--- | :--- | :--- | :--- |
+| $\boldsymbol{b}$ | <i>batch size</i> | 9 | 批大小 |
+| $\boldsymbol{s}$ | 序列长度 <i>seq_len</i> | 9 | 长序列下主导性能 |
+| $\boldsymbol{h}$ | <i>n_local_heads</i> | 9 | 本地注意力头数 |
+| $\boldsymbol{d_{qn}}$ | <i>qk_nope_head_dim</i> | 9 | <i>Query/Key</i> 无位置编码维度 |
+| $\boldsymbol{d_{qr}}$ | <i>qk_rope_head_dim</i> | 9 | <i>Query/Key</i> 旋转位置编码维度 |
+| $\boldsymbol{d_{qk} = d_{qn} + d_{qr}}$ | <i>qk_head_dim</i> | 9 | <i>Query/Key</i> 总维度 |
+| $\boldsymbol{d_v}$ | <i>v_head_dim</i> | 9 | <i>Value</i> 维度 |
+| $\boldsymbol{r_{kv}}$ | <i>kv_lora_rank</i> | 9 | 低秩核心维度（远小于 $\boldsymbol{h \cdot d_{qn}}$） |
 
 ##### 显存开销对比
 | 对比项 | Naive 模式 | Absorb 模式 | 优化倍数（估算） |
