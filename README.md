@@ -196,7 +196,7 @@ kv = self.wkv_a(x)
 ##### 推理速度对比(仅对比差异部分)
 | 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
-| $\boldsymbol{Q \cdot K}$ kv解压 | $\boldsymbol{2bsr_{kv}h(d_{qn}+d_v)}$ | - | - |
+| $\boldsymbol{KV}$ 解压 | $\boldsymbol{2bsr_{kv}h(d_{qn}+d_v)}$ | - | - |
 | $\boldsymbol{Score \cdot V}$ 加权输出 | $\boldsymbol{2bs^2hd_v}$ | $\boldsymbol{2bs^2hr_{kv}}$ | 大幅降低 |
 | 总注意力 FLOPs | $\boldsymbol{2bs^2h(d_{qk} + d_v)}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 降低一个量级 |
 | 时间复杂度 | $\boldsymbol{O(s^2hd_{qk})}$ | $\boldsymbol{O(s^2hr_{kv})}$ | 复杂度系数显著减小 |
