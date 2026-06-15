@@ -193,7 +193,15 @@ kv = self.wkv_a(x)
 | 整段序列总显存 | $\boldsymbol{b \cdot s \cdot h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{b \cdot s \cdot (r_{kv} + d_{qr})}$ | 节省 90% 左右 |
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
 
-##### 推理速度对比
+##### 推理速度对比(仅对比差异部分)
+| 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
+| :--- | :--- | :--- | :--- |
+| $\boldsymbol{Q \cdot K}$ kv解压 | $\boldsymbol{2*b*s*kv_lora_rank*n_heads*(qk_nope_head_dim+v_head_dim)}$ | - | - |
+| $\boldsymbol{Score \cdot V}$ 加权输出 | $\boldsymbol{2bs^2hd_v}$ | $\boldsymbol{2bs^2hr_{kv}}$ | 大幅降低 |
+| 总注意力 FLOPs | $\boldsymbol{2bs^2h(d_{qk} + d_v)}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 降低一个量级 |
+| 时间复杂度 | $\boldsymbol{O(s^2hd_{qk})}$ | $\boldsymbol{O(s^2hr_{kv})}$ | 复杂度系数显著减小 |
+| 长序列性能 | 随 $\boldsymbol{s^2}$ 快速爆炸 | 增长平缓，适合长文本 | 长序列优势极大 |
+
 | 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
 | $\boldsymbol{Q \cdot K}$ 相似度计算 | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv} + d_{qr})}$ | 大幅降低 |
