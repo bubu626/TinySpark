@@ -198,7 +198,8 @@ kv = self.wkv_a(x)
 | :--- | :--- | :--- | :--- |
 | $\boldsymbol{KV}$ 解压 | $\boldsymbol{2bsr_{kv}h(d_{qn}+d_v)}$ | - | - |
 | $\boldsymbol{Q \cdot W_{kv_b}}$ 运算 | - | $\boldsymbol{2bshr_{kv}d_{qk}}$ | ? |
-| 注意力分数 $\boldsymbol{scores}$ | $\boldsymbol{2bhs^2d_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv}+d_{qr})}$ | ? |
+| 注意力分数 $\boldsymbol{scores}$ | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv}+d_{qr})}$ | ? |
+| $\boldsymbol{scores \cdot V}$ 加权输出 | $\boldsymbol{2bs^2hd_v}$ | $\boldsymbol{2bs^2hr_{kv}}$ | ? |
 | 总注意力 FLOPs | $\boldsymbol{2bs^2h(d_{qk} + d_v)}$ | ? | 降低一个量级 |
 | 时间复杂度 | $\boldsymbol{O(s^2hd_{qk})}$ | ? | 复杂度系数显著减小 |
 | 长序列性能 | 随 $\boldsymbol{s^2}$ 快速爆炸 | 增长平缓，适合长文本 | 长序列优势极大 |
