@@ -196,6 +196,7 @@ kv = self.wkv_a(x)
 ##### 推理速度对比(仅对比差异部分)
 | 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
+| $\boldsymbol{Q}$ 投影 | 相同 | 相同 | 无 |
 | $\boldsymbol{KV}$ 解压 | $\boldsymbol{2bsr_{kv}h(d_{qn}+d_v)}$ | - | - |
 | $\boldsymbol{Q \cdot W_{kv_b}}$ 运算 | - | $\boldsymbol{2bshr_{kv}d_{qk}}$ | ? |
 | 注意力分数 $\boldsymbol{scores}$ | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv}+d_{qr})}$ | ? |
