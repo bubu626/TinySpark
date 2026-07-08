@@ -193,10 +193,10 @@ kv = self.wkv_a(x)
 | 整段序列总显存 | $\boldsymbol{b \cdot s \cdot h \cdot (d_{qk} + d_v)}$ | $\boldsymbol{b \cdot s \cdot (r_{kv} + d_{qr})}$ | 节省 90% 左右 |
 | 显存特点 | 高维、多头、占用极大 | 低秩压缩、无多头维度 | 显存大幅降低 |
 
-##### 推理速度对比(仅对比差异部分)
+##### 推理速度对比
+naive和absorb的注意力计算量差异，推理全流程的其他耗时未列出
 | 计算步骤 | Naive 模式 FLOPs | Absorb 模式 FLOPs | 计算量差异 |
 | :--- | :--- | :--- | :--- |
-| $\boldsymbol{Q}$ 投影 | 相同 | 相同 | 无 |
 | $\boldsymbol{KV}$ 解压 | $\boldsymbol{2bsr_{kv}h(d_{qn}+d_v)}$ | - | - |
 | $\boldsymbol{Q \cdot W_{kv_b}}$ 运算 | - | $\boldsymbol{2bshr_{kv}d_{qk}}$ | ? |
 | 注意力分数 $\boldsymbol{scores}$ | $\boldsymbol{2bs^2hd_{qk}}$ | $\boldsymbol{2bs^2h(r_{kv}+d_{qr})}$ | ? |
