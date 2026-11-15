@@ -82,8 +82,7 @@ cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 ```
 
-* 拉取数据集文件。从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./dataset` 目录，通过以下命令可直接下载到linux服务器上。
-安装modelscope-hub
+* 拉取数据集文件。从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./dataset` 目录，通过以下命令可直接下载到linux服务器上。首先安装modelscope-hub：
 ```bash
 pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
