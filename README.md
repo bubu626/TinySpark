@@ -87,6 +87,7 @@ mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i htt
 ```
 
 * 拉取数据集文件
+
   从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载所需数据文件，并放入 `./dataset` 目录
 
 ## 1.2 执行预训练
