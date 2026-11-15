@@ -88,7 +88,20 @@ mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i htt
 
 * 拉取数据集文件
 
-  从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./dataset` 目录
+  从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./dataset` 目录，通过以下命令可直接下载到linux服务器上
+  安装modelscope-hub
+```bash
+pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+  下载预训练和微调数据集
+```bash
+ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl sft_t2t.jsonl \
+  --repo-type dataset \
+  --local-dir ./dataset \
+  --max-workers 8
+```
+
+  
 
 ## 1.2 执行预训练
 该命令会删除旧的日志文件，创建新的日志文件记录预训练日志；setsid会挂起进程，因此退出终端不中断训练。
