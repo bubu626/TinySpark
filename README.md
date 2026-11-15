@@ -79,6 +79,7 @@
 ```bash
 cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 ```
+
   自动安装项目依赖
 ```bash
 cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
