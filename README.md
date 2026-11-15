@@ -75,7 +75,7 @@
 
 * 克隆仓库、安装依赖
 ```bash
-git clone --depth 1 https://github.com/bubu626/TinySpark
+cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 ```
 
