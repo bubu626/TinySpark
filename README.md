@@ -86,14 +86,14 @@ mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i htt
 ```bash
 pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-下载预训练和微调数据集
+下载预训练数据集
 ```bash
-ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl sft_t2t.jsonl \
+ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl \
   --repo-type dataset \
   --local-dir ./dataset \
   --max-workers 8
 ```
-
+微调数据集更大，请找空闲时间自行下载sft_t2t.jsonl
   
 
 ## 1.2 执行预训练
