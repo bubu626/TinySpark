@@ -92,7 +92,9 @@ nohup ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl \
   --repo-type dataset \
   --local-dir ./dataset \
   --max-workers 8 > download.log 2>&1 &
-sleep 1
+```
+查看下载进度
+```bash
 tail -f download.log
 ```
 微调数据集更大，请找空闲时间自行下载sft_t2t.jsonl
