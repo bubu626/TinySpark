@@ -73,12 +73,13 @@
 ## 1.1 拉取项目和数据集
 * 如果你没有GPU或linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
 
-* 克隆仓库、安装依赖
+* 克隆仓库
 
   登录Github拉取代码。首次在linux命令行登录需要配置一下Github的登陆，不会的问一下大模型，实在不会的下载成zip解压到自己的服务器上
 ```bash
 cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 ```
+* 安装依赖
 
   自动安装项目依赖
 ```bash
