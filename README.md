@@ -75,7 +75,7 @@
 
 * 克隆仓库
 
-  登录Github拉取代码。首次在linux命令行登录需要配置一下Github的登陆，不会的问一下大模型，实在不会的下载成zip解压到自己的服务器上
+  登录Github拉取代码。首次在linux命令行登录需要配置一下Github的登陆，不会的问一下大模型，实在不会的下载成zip解压到自己的服务器上。
 ```bash
 cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 ```
