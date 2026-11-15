@@ -74,26 +74,23 @@
 * 如果你没有GPU或linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
 
 * 克隆仓库
-
-  登录Github拉取代码。首次在linux命令行登录需要配置一下Github的登陆，不会的问一下大模型，实在不会的下载成zip解压到自己的服务器上。
+登录Github拉取代码。首次在linux命令行登录需要配置一下Github的登陆，不会的问一下大模型，实在不会的下载成zip解压到自己的服务器上。
 ```bash
 cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 ```
 * 安装依赖
-
-  自动安装项目依赖
+自动安装项目依赖
 ```bash
 mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 ```
 
 * 拉取数据集文件
-
-  从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./dataset` 目录，通过以下命令可直接下载到linux服务器上
-  安装modelscope-hub
+从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./dataset` 目录，通过以下命令可直接下载到linux服务器上
+安装modelscope-hub
 ```bash
 pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-  下载预训练和微调数据集
+下载预训练和微调数据集
 ```bash
 ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl sft_t2t.jsonl \
   --repo-type dataset \
