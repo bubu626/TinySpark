@@ -13,7 +13,8 @@
 建议选择Turing以上架构的显卡，即Tesla T4、30系、40系或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等。
 
 # 2 镜像选取
-
+自己会搞linux的同学可以选自己喜欢的系统，小白和担心有兼容性问题的同学照着截图的选，100%不会有问题
+![ucloud_centos9](../images/ucloud_centos9.png)
 
 # 3 空服务器依赖安装
 
