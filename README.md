@@ -121,6 +121,7 @@ cd /home/tinySpark/help
 chmod +x killtrain.sh
 sudo mv killtrain.sh /usr/local/bin/killtrain
 ```
+命令行直接敲killtrain即可停止预训练或微调后台运行的进程
 
 # 2 DeepSeek-V3源码特性解读
 ##### 本章节讲解DeepSeek-V3的MLA、MoE、MTP模块实现细节，需要读者已经了解transformer结构。如果你不了解transformer结构，按[1.5 源码阅读指引](#15-源码阅读指引)的顺序阅读，每一行都有详细的注释，看到MLA部分再回来结合本小节理解。
