@@ -91,8 +91,9 @@ mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i htt
 ## 1.2 执行预训练
 该命令会删除旧的日志文件，创建新的日志文件记录预训练日志；setsid会挂起进程，因此退出终端不中断训练。
 如果你已经连通了wandb可以在命令的pretrain_deepseek_v3.py后追加参数` --use_wandb`。
+需要在tinySpark目录下执行。
 ```bash
-rm -rf logs/single.log && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
+rm -rf logs/single.log && mkdir -p logs && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
 ```
 查看日志的命令：
 ```bash
