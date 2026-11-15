@@ -83,7 +83,7 @@ cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 
   自动安装项目依赖
 ```bash
-cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 ```
 
 * 拉取数据集文件：从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载所需数据文件，并放入 `./dataset` 目录
