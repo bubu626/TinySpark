@@ -19,7 +19,7 @@
 # 3 空服务器依赖安装
 以下操作步骤基于上面截图选择的CentOS9镜像实操验证过。
 
-## 3.1 先换源提高下载速度（可选）
+## 3.1 先换源提高下载速度
 先备份原始文件
 ```bash
 cp /etc/yum.repos.d/CentOS-Linux-BaseOS.repo /etc/yum.repos.d/CentOS-Linux-BaseOS.repo.bak
