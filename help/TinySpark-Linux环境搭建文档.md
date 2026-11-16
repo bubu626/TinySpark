@@ -30,8 +30,7 @@ cp /etc/yum.repos.d/CentOS-Linux-AppStream.repo /etc/yum.repos.d/CentOS-Linux-Ap
 vim /etc/yum.repos.d/CentOS-Linux-BaseOS.repo
 ```
 清空后粘贴
-```bash
-
+```
 [baseos]
 name=CentOS Stream $releasever - BaseOS
 baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/$basearch/os/
@@ -58,7 +57,7 @@ enabled=0
 vim /etc/yum.repos.d/CentOS-Linux-AppStream.repo
 ```
 清空后粘贴
-```bash
+```
 [appstream]
 name=CentOS Stream $releasever - AppStream
 baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/$basearch/os/
