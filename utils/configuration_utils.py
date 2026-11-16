@@ -75,7 +75,7 @@ def getArgs() -> argparse.Namespace:
     parser.add_argument("--attn_impl", type=str, default="naive", help="naive:预训练;absorb:推理")
     parser.add_argument("--use_wandb", action="store_true", help="Use Weights & Biases")
     parser.add_argument("--wandb_project", type=str, default="TinySpark-SFT", help="Weights & Biases project name")
-    parser.add_argument("--data_path", type=str, default="./datasets/pretrain_hq.jsonl", help="Path to training data")
+    parser.add_argument("--data_path", type=str, default="./datasets/pretrain_t2t.jsonl", help="Path to training data")
     parser.add_argument("--ddp", action="store_true", help="Use DistributedDataParallel")
     parser.add_argument("--accumulation_steps", type=int, default=8, help="Gradient accumulation steps")
     parser.add_argument("--grad_clip", type=float, default=1.0, help="Gradient clipping threshold")
@@ -103,7 +103,7 @@ def getArgs() -> argparse.Namespace:
     """sft参数集"""
     parser.add_argument("--sft_switch", action="store_true", help="是否开启sft训练")
     parser.add_argument("--sft_model_path", type=str, default="./outputs/pretrain/20261115/TinySpark_pretrain_epoch3_step44159.pt", help="预训练模型路径")
-    parser.add_argument("--sft_data_path", type=str, default="./datasets/sft_512.jsonl", help="Path to training data")
+    parser.add_argument("--sft_data_path", type=str, default="./datasets/sft_t2t.jsonl", help="Path to training data")
     # parser.add_argument("--sft_data_path", type=str, default="./datasets/test/quick_sft_512.jsonl", help="Path to training data")
     parser.add_argument("--sft_epochs", type=int, default=3, help="Number of epochs")
     parser.add_argument("--sft_learning_rate", type=float, default=5e-4, help="Learning rate")
