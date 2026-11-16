@@ -193,45 +193,50 @@ default_channels:
 custom_channels:
   conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
   pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
-
 ```
-此时重开一个ssh窗口conda命令就有了，然后升级
+安装命令自动补全小工具，可以按tab补全命令
+yes | conda install -c conda-forge conda-bash-completion
+此时重开一个ssh窗口conda命令就有了，然后升级conda
 ```bash
 conda clean -i
 yes | conda update conda
 ```
-
-## 7、激活conda环境
-
-yes | conda install -c conda-forge conda-bash-completion
-
+创建并激活conda环境
+```bash
 yes | conda create --name tinyspark
-
 conda activate tinyspark
+```
 
-## 8、重装python
+## 3.6 安装python
 
+```bash
 conda install python=3.12 -y
-
-pip换源：
-
+```
+pip换源
+```bash
 pip config set global.index-url <https://mirrors.aliyun.com/pypi/simple>
-
 pip config set install.trusted-host pypi.tuna.tsinghua.edu.cn
+```
 
-## 9、安装torch
+## 3.7 安装torch
 
-<https://pytorch.org/>
+[PyTorch官网](https://pytorch.org/)
+版本以官网实际为准，复制命令执行下载
+![torch1](../images/torch1.png)
+下载速度比较慢，如果实在下载速度太慢，换阿里源：
+```bash
+pip3 install torch torchvision -f https://mirrors.aliyun.com/pytorch-wheels/cu132
+```
 
-如果下载速度太慢，换阿里源：
+## 3.8 重启系统
 
-pip3 install torch torchvision -f <https://mirrors.aliyun.com/pytorch-wheels/cu129>
-
-## 10、reboot一下
-
-检查pythorch安装情况
-
-python -c "import torch; print(torch.\__version_\_)"
+```bash
+reboot
+```
+检查pythorch安装情况，能打印版本信息
+```bash
+python -c "import torch; print(torch.__version__)"
+```
 
 # 二 预训练依赖安装
 
