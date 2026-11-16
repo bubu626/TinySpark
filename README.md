@@ -90,7 +90,7 @@ pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```bash
 nohup ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl \
   --repo-type dataset \
-  --local-dir ./dataset \
+  --local-dir ./datasets \
   --max-workers 8 > download.log 2>&1 &
 ```
 查看下载进度
