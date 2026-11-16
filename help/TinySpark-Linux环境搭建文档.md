@@ -206,6 +206,15 @@ yes | conda update conda
 yes | conda create --name tinyspark
 conda activate tinyspark
 ```
+修改环境变量，这样打开新的终端界面，将会自动进入tinyspark虚拟环境，不用每次手动激活
+```bash
+vim ~/.bashrc
+```
+最后一行追加 conda activate tinyspark 并保存
+激活环境变量
+```bash
+source ~/.bashrc
+```
 
 ## 3.6 安装python
 
@@ -218,7 +227,7 @@ pip config set global.index-url <https://mirrors.aliyun.com/pypi/simple>
 pip config set install.trusted-host pypi.tuna.tsinghua.edu.cn
 ```
 
-## 3.7 安装torch
+## 3.7 安装PyTorch
 
 [PyTorch官网](https://pytorch.org/)
 版本以官网实际为准，复制命令执行下载
@@ -233,9 +242,14 @@ pip3 install torch torchvision -f https://mirrors.aliyun.com/pytorch-wheels/cu13
 ```bash
 reboot
 ```
-检查pythorch安装情况，能打印版本信息
+检查PyTorch安装情况，能打印版本信息
 ```bash
 python -c "import torch; print(torch.__version__)"
+```
+
+## 3.9 安装git
+```bash
+sudo yum install git
 ```
 
 # 二 预训练依赖安装
