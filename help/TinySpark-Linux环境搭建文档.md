@@ -152,6 +152,7 @@ reboot
 [CUDA Toolkit版本大全](https://developer.nvidia.com/cuda-toolkit-archive)
 ![cuda1](../images/cuda1.png)
 ![cuda2](../images/cuda2.png)
+
 粘贴执行就是下载和安装一起做，下载可能会比较慢，安装时弹框需要手动输入
 ![cuda3](../images/cuda3.png)
 
