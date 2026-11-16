@@ -79,14 +79,14 @@ cd /home && git clone --depth 1 https://github.com/bubu626/TinySpark
 ```
 * 安装依赖
 ```bash
-mv TinySpark tinySpark && cd tinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+cd TinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 ```
 
 * 拉取数据集文件。从[minimind项目数据集下载链接](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 下载pretrain_t2t.jsonl和sft_t2t.jsonl，并放入 `./datasets` 目录，通过以下命令可直接下载到linux服务器上。首先安装modelscope-hub：
 ```bash
 pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-在tinySpark目录，执行下载预训练数据集的命令
+在TinySpark目录，执行下载预训练数据集的命令
 ```bash
 nohup ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl \
   --repo-type dataset \
@@ -103,7 +103,7 @@ tail -f download.log
 ## 1.2 执行预训练
 该命令会删除旧的日志文件，创建新的日志文件记录预训练日志；setsid会挂起进程，因此退出终端不中断训练。
 如果你已经连通了wandb可以在命令的pretrain_deepseek_v3.py后追加参数` --use_wandb`。
-需要在tinySpark目录下执行。
+需要在TinySpark目录下执行。
 ```bash
 rm -rf logs/single.log && mkdir -p logs && setsid python -u pretrain_deepseek_v3.py >> logs/single.log 2>&1
 ```
@@ -130,7 +130,7 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 1.6 便捷配置
 预训练和微调在写代码调试的时候会频繁启停且可能是后台运行的，因此制作一个命令用于快速停止训练进程。
 ```bash
-cd /home/tinySpark/help
+cd /home/TinySpark/help
 chmod +x killtrain.sh
 sudo mv killtrain.sh /usr/local/bin/killtrain
 ```

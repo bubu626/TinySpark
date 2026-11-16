@@ -10,40 +10,127 @@
 注意：Tesla T4效率很低，如果不是为了最低成本尝试分布式运行，不建议选择，推荐4090单卡或多卡 <br>
 ![ucloud_4090](../images/ucloud_4090.png)
 ![ucloud_t4](../images/ucloud_t4.png)
-建议选择Turing以上架构的显卡，即Tesla T4、30系、40系或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等。
+建议选择Turing以上架构的显卡，即40系、30系、Tesla T4或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等。
 
 # 2 镜像选取
-自己会搞linux的同学可以选自己喜欢的系统，小白和担心有兼容性问题的同学照着截图的选，100%不会有问题
+自己会搞linux的同学可以选自己喜欢的系统，小白和担心有兼容性问题的同学照着截图的选，100%不会有问题。
 ![ucloud_centos9](../images/ucloud_centos9.png)
 
 # 3 空服务器依赖安装
+以下操作步骤基于上面截图选择的CentOS9镜像实操验证过。
 
 ## 1、先换源提高下载速度（可选）
+先备份原始文件
+```bash
+cp /etc/yum.repos.d/CentOS-Linux-BaseOS.repo /etc/yum.repos.d/CentOS-Linux-BaseOS.repo.bak
+cp /etc/yum.repos.d/CentOS-Linux-AppStream.repo /etc/yum.repos.d/CentOS-Linux-AppStream.repo.bak
+```
+编辑CentOS-Linux-BaseOS.repo文件：
+```bash
+vim /etc/yum.repos.d/CentOS-Linux-BaseOS.repo
+```
+清空后粘贴
+```
+[baseos]
+name=CentOS Stream $releasever - BaseOS
+baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/$basearch/os/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+enabled=1
 
-<https://blog.csdn.net/JeremyTsai/article/details/134149954>
+[baseos-debuginfo]
+name=CentOS Stream $releasever - BaseOS - Debug
+baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/$basearch/debug/tree/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+enabled=0
+
+[baseos-source]
+name=CentOS Stream $releasever - BaseOS - Source
+baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/source/tree/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+enabled=0
+```
+编辑CentOS-Linux-AppStream.repo文件：
+```bash
+vim /etc/yum.repos.d/CentOS-Linux-AppStream.repo
+```
+清空后粘贴
+```
+[appstream]
+name=CentOS Stream $releasever - AppStream
+baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/$basearch/os/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+enabled=1
+
+[appstream-debuginfo]
+name=CentOS Stream $releasever - AppStream - Debug
+baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/$basearch/debug/tree/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+enabled=0
+
+[appstream-source]
+name=CentOS Stream $releasever - AppStream - Source
+baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/source/tree/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+enabled=0
+```
+保存文件后生效命令：
+```bash
+dnf clean all && dnf makecache
+```
 
 ## 2、升级系统
 
+```bash
 sudo dnf update -y
+```
+升级完需要reboot
+```bash
+reboot
+```
 
-## 3、reboot一下
+## 3、安装gpu驱动
 
-## 4、安装gpu驱动
-
-驱动安装前准备：
-
+编辑文件追加内容
+```bash
 vim /usr/lib/modprobe.d/dist-blacklist.conf
-
-追加：
-
+```
+粘贴到最下方后保存
+```
 blacklist nouveau
-
 options nouveau modeset=0
-
-reboot后检查lsmod | grep nouveau是否为空
-
+```
+需要reboot
+```bash
+reboot
+```
+reboot后检查以下命令结果，预期为空
+```bash
+lsmod | grep nouveau
+```
+安装编译相关组件
+```bash
+dnf install -y kernel-devel gcc gcc-c++ make
+```
 显卡驱动地址：<https://www.nvidia.com/en-us/drivers/>
-
+![gpudriver1](./images/gpudriver1.png)
+下载后上传到linux服务器上修改执行权限，版本号以实际为准
+```bash
+chmod a+x ./NVIDIA-Linux-x86_64-620.70.06.run
+```
+开始安装GPU驱动
+```bash
+sudo sh ./NVIDIA-Linux-x86_64-620.70.06.run
+```
+在这个过程里会弹出对话框，只有OK的直接回车，带选择的按下图勾选
+![gpudriver2](./images/gpudriver2.png)
+![gpudriver3](./images/gpudriver3.png)
+![gpudriver4](./images/gpudriver4.png)
 <https://blog.csdn.net/hunheyufu/article/details/146300355>
 
 报错ERROR: Unable to find the kernel source tree…之后还执行了：

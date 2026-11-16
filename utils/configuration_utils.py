@@ -11,7 +11,7 @@ def getArgs() -> argparse.Namespace:
     # 单卡训练超参
     parser.add_argument("--max_batch_size", type=int, default=32, help="max_batch_size=8")
     parser.add_argument("--original_seq_len", type=int, default=512, help="original_seq_len=4096")
-    parser.add_argument("--max_seq_len", type=int, default=4096, help="max_seq_len=4096 * 4")
+    parser.add_argument("--max_seq_len", type=int, default=512, help="max_seq_len=4096 * 4")
     parser.add_argument("--dtype", type=str, default="bf16", help="dtype=bf16")
     parser.add_argument("--vocab_size", type=int, default=6400, help="vocab_size=102400")
     parser.add_argument("--dim", type=int, default=768, help="dim=2048")
@@ -74,7 +74,7 @@ def getArgs() -> argparse.Namespace:
     """预训练参数集"""
     parser.add_argument("--attn_impl", type=str, default="naive", help="naive:预训练;absorb:推理")
     parser.add_argument("--use_wandb", action="store_true", help="Use Weights & Biases")
-    parser.add_argument("--wandb_project", type=str, default="TinySpark-SFT", help="Weights & Biases project name")
+    parser.add_argument("--wandb_project", type=str, default="TinySpark", help="Weights & Biases project name")
     parser.add_argument("--data_path", type=str, default="./datasets/pretrain_t2t.jsonl", help="Path to training data")
     parser.add_argument("--ddp", action="store_true", help="Use DistributedDataParallel")
     parser.add_argument("--accumulation_steps", type=int, default=8, help="Gradient accumulation steps")
