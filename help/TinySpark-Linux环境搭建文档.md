@@ -119,7 +119,7 @@ dnf install -y kernel-devel gcc gcc-c++ make
 ```
 显卡驱动地址：<https://www.nvidia.com/en-us/drivers/>
 
-![gpudriver1](./images/gpudriver1.png)
+![gpudriver1](../images/gpudriver1.png)
 
 下载后上传到linux服务器上修改执行权限，版本号以实际为准
 ```bash
@@ -131,11 +131,11 @@ sudo sh ./NVIDIA-Linux-x86_64-620.70.06.run
 ```
 在这个过程里会弹出对话框，只有OK的直接回车，带选择的按下图勾选
 
-![gpudriver2](./images/gpudriver2.png)
+![gpudriver2](../images/gpudriver2.png)
 
-![gpudriver3](./images/gpudriver3.png)
+![gpudriver3](../images/gpudriver3.png)
 
-![gpudriver4](./images/gpudriver4.png)
+![gpudriver4](../images/gpudriver4.png)
 
 <https://blog.csdn.net/hunheyufu/article/details/146300355>
 
