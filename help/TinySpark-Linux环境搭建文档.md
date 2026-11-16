@@ -252,36 +252,12 @@ python -c "import torch; print(torch.__version__)"
 sudo yum install git
 ```
 
-# 二 预训练依赖安装
+## 3.10 制作快速停止命令
 
-打开新的终端界面，此时属于root用户登录进来的场景
-
-## 1、环境变量
-
-修改环境变量确定默认的虚拟环境（可以不做）
-
-vim ~/.bashrc 追加conda activate tinyspark并生效：source ~/.bashrc
-
-打开新的终端界面，将会自动进入tinyspark虚拟环境
-
-## 2、制作快速停止命令
-
-用于后续快速停止训练进程
-
-[图片]
-
+个人调试预训练和微调时需要频繁终止后台进程，制作一个命令方便操作
+```bash
+cd /home/TinySpark/help
 chmod +x killtrain.sh
-
 sudo mv killtrain.sh /usr/local/bin/killtrain
-
-## 3、安装项目依赖
-
-pip install -r requirements.txt
-
-此时cursor要重新选择右下角的Python Interpreter，指向tinyspark
-
-## 4、登录wandb
-
-wandb login -relogin
-
-注意：这里只是离线登录，大概率需要科学上网才能训练时连上。这里必须找国内替代品。
+```
+命令行直接敲killtrain即可终止预训练和微调进程
