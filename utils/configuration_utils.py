@@ -11,7 +11,7 @@ def getArgs() -> argparse.Namespace:
     # 单卡训练超参
     parser.add_argument("--max_batch_size", type=int, default=32, help="max_batch_size=8")
     parser.add_argument("--original_seq_len", type=int, default=512, help="original_seq_len=4096")
-    parser.add_argument("--max_seq_len", type=int, default=4096, help="max_seq_len=4096 * 4")
+    parser.add_argument("--max_seq_len", type=int, default=512, help="max_seq_len=4096 * 4")
     parser.add_argument("--dtype", type=str, default="bf16", help="dtype=bf16")
     parser.add_argument("--vocab_size", type=int, default=6400, help="vocab_size=102400")
     parser.add_argument("--dim", type=int, default=768, help="dim=2048")
