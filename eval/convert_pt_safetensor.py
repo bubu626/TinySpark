@@ -6,8 +6,8 @@ import traceback
 import sys
 
 # 固定的根目录
-MODEL_ROOT_DIR = "/home/projects/tinySpark/outputs/"
-OUTPUT_ROOT_DIR = "/home/projects/tinySpark/eval/deepseek-v3"
+MODEL_ROOT_DIR = "/home/projects/TinySpark/outputs/"
+OUTPUT_ROOT_DIR = "/home/projects/TinySpark/eval/deepseek-v3"
 
 def convert_model(model_name, rank=0, world_size=1):
     """
