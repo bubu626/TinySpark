@@ -19,7 +19,7 @@
 # 3 空服务器依赖安装
 以下操作步骤基于上面截图选择的CentOS9镜像实操验证过。
 
-## 1、先换源提高下载速度（可选）
+## 3.1 先换源提高下载速度（可选）
 先备份原始文件
 ```bash
 cp /etc/yum.repos.d/CentOS-Linux-BaseOS.repo /etc/yum.repos.d/CentOS-Linux-BaseOS.repo.bak
@@ -84,7 +84,7 @@ enabled=0
 dnf clean all && dnf makecache
 ```
 
-## 2、升级系统
+## 3.2 升级系统
 
 ```bash
 sudo dnf update -y
@@ -94,7 +94,7 @@ sudo dnf update -y
 reboot
 ```
 
-## 3、安装gpu驱动
+## 3.3 安装gpu驱动
 
 编辑文件追加内容
 ```bash
@@ -146,7 +146,7 @@ nvidia-smi
 reboot
 ```
 
-## 5、安装CUDA
+## 3.4 安装CUDA
 
 执行 nvidia-smi 看到右上角的 CUDA Version，只是「驱动支持的最高 CUDA 版本」，因此需要单独安装Cuda
 [CUDA Toolkit版本大全](https://developer.nvidia.com/cuda-toolkit-archive)
@@ -164,17 +164,42 @@ nvidia-smi
 ```
 ![cuda4](../images/cuda4.png)
 
-## 6、安装miniconda
-
+## 3.5 安装miniconda
+在linux服务器上直接执行下载命令
+```bash
 wget <https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh>
-
+```
+更改执行权限
+```bash
 chmod 755 [Miniconda3-latest-Linux-x86_64.sh](https://Miniconda3-latest-Linux-x86_64.sh)
-
+```
+安装miniconda
+```bash
 ./Miniconda3-latest-Linux-x86_64.sh
+```
+编辑配置文件换源
+```bash
+vim /root/miniconda3/.condarc
+```
+清空后粘贴
+```
+channels:
+  - defaults
+show_channel_urls: true
+default_channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2
+custom_channels:
+  conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
+  pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
 
-conda换源：<https://mirrors4.tuna.tsinghua.edu.cn/help/anaconda/>
-
+```
+此时重开一个ssh窗口conda命令就有了，然后升级
+```bash
+conda clean -i
 yes | conda update conda
+```
 
 ## 7、激活conda环境
 
