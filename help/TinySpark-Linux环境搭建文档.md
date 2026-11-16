@@ -79,27 +79,44 @@ gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 enabled=0
 ```
+保存文件后生效命令：
+```bash
+dnf clean all && dnf makecache
+```
 
 ## 2、升级系统
 
+```bash
 sudo dnf update -y
+```
+升级完需要reboot
+```bash
+reboot
+```
 
-## 3、reboot一下
+## 3、安装gpu驱动
 
-## 4、安装gpu驱动
-
-驱动安装前准备：
-
+编辑文件追加内容
+```bash
 vim /usr/lib/modprobe.d/dist-blacklist.conf
-
-追加：
-
+```
+粘贴到最下方后保存
+```
 blacklist nouveau
-
 options nouveau modeset=0
-
-reboot后检查lsmod | grep nouveau是否为空
-
+```
+需要reboot
+```bash
+reboot
+```
+reboot后检查以下命令结果，预期为空
+```bash
+lsmod | grep nouveau
+```
+安装编译相关组件
+```bash
+dnf install -y kernel-devel gcc gcc-c++ make
+```
 显卡驱动地址：<https://www.nvidia.com/en-us/drivers/>
 
 <https://blog.csdn.net/hunheyufu/article/details/146300355>
