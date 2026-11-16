@@ -232,7 +232,7 @@ pip config set install.trusted-host pypi.tuna.tsinghua.edu.cn
 [PyTorch官网](https://pytorch.org/)
 版本以官网实际为准，复制命令执行下载
 ![torch1](../images/torch1.png)
-下载速度比较慢，如果实在下载速度太慢，换阿里源：
+下载速度比较慢，如果实在下载速度太慢，可以从阿里源下载：
 ```bash
 pip3 install torch torchvision -f https://mirrors.aliyun.com/pytorch-wheels/cu132
 ```
