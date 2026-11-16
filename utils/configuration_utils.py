@@ -74,7 +74,7 @@ def getArgs() -> argparse.Namespace:
     """预训练参数集"""
     parser.add_argument("--attn_impl", type=str, default="naive", help="naive:预训练;absorb:推理")
     parser.add_argument("--use_wandb", action="store_true", help="Use Weights & Biases")
-    parser.add_argument("--wandb_project", type=str, default="TinySpark-SFT", help="Weights & Biases project name")
+    parser.add_argument("--wandb_project", type=str, default="TinySpark", help="Weights & Biases project name")
     parser.add_argument("--data_path", type=str, default="./datasets/pretrain_t2t.jsonl", help="Path to training data")
     parser.add_argument("--ddp", action="store_true", help="Use DistributedDataParallel")
     parser.add_argument("--accumulation_steps", type=int, default=8, help="Gradient accumulation steps")
