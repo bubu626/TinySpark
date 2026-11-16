@@ -117,7 +117,7 @@ lsmod | grep nouveau
 ```bash
 dnf install -y kernel-devel gcc gcc-c++ make
 ```
-显卡驱动地址：<https://www.nvidia.com/en-us/drivers/>
+从[NVIDIA官网GPU驱动](https://www.nvidia.com/en-us/drivers/)搜索和下载驱动文件
 
 ![gpudriver1](../images/gpudriver1.png)
 
