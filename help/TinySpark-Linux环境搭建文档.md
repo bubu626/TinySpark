@@ -151,9 +151,11 @@ reboot
 执行 nvidia-smi 看到右上角的 CUDA Version，只是「驱动支持的最高 CUDA 版本」，因此需要单独安装Cuda
 [CUDA Toolkit版本大全](https://developer.nvidia.com/cuda-toolkit-archive)
 ![cuda1](../images/cuda1.png)
+
+粘贴执行就是下载和安装一起做，下载可能会比较慢
 ![cuda2](../images/cuda2.png)
 
-粘贴执行就是下载和安装一起做，下载可能会比较慢，安装时弹框需要手动输入
+安装时弹框需要手动输入
 ![cuda3](../images/cuda3.png)
 
 安装完成通过如下命令后检查，显卡信息右上角就是cuda版本
