@@ -10,17 +10,37 @@
 注意：Tesla T4效率很低，如果不是为了最低成本尝试分布式运行，不建议选择，推荐4090单卡或多卡 <br>
 ![ucloud_4090](../images/ucloud_4090.png)
 ![ucloud_t4](../images/ucloud_t4.png)
-建议选择Turing以上架构的显卡，即Tesla T4、30系、40系或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等。
+建议选择Turing以上架构的显卡，即40系、30系、Tesla T4或更高级的GPU；不建议使用volta及更旧架构的GPU，比如Tesla V100、Tesla P40，可能遇到兼容性问题等。
 
 # 2 镜像选取
-自己会搞linux的同学可以选自己喜欢的系统，小白和担心有兼容性问题的同学照着截图的选，100%不会有问题
+自己会搞linux的同学可以选自己喜欢的系统，小白和担心有兼容性问题的同学照着截图的选，100%不会有问题。
 ![ucloud_centos9](../images/ucloud_centos9.png)
 
 # 3 空服务器依赖安装
+以下操作步骤基于上面截图选择的CentOS9镜像实操验证过。
 
 ## 1、先换源提高下载速度（可选）
-
-<https://blog.csdn.net/JeremyTsai/article/details/134149954>
+先备份原始文件
+```bash
+cp /etc/yum.repos.d/CentOS-Linux-BaseOS.repo /etc/yum.repos.d/CentOS-Linux-BaseOS.repo.bak
+cp /etc/yum.repos.d/CentOS-Linux-AppStream.repo /etc/yum.repos.d/CentOS-Linux-AppStream.repo.bak
+```
+编辑CentOS-Linux-BaseOS.repo文件：
+```bash
+vim /etc/yum.repos.d/CentOS-Linux-BaseOS.repo
+```
+清空后粘贴
+```bash
+[baseos] name=CentOS Stream $releasever - BaseOS baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/$basearch/os/ gpgcheck=1 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial enabled=1 [baseos-debuginfo] name=CentOS Stream $releasever - BaseOS - Debug baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/$basearch/debug/tree/ gpgcheck=1 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial enabled=0 [baseos-source] name=CentOS Stream $releasever - BaseOS - Source baseurl=https://mirrors.aliyun.com/centos-stream/$stream/BaseOS/source/tree/ gpgcheck=1 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial enabled=0
+```
+编辑CentOS-Linux-AppStream.repo文件：
+```bash
+vim /etc/yum.repos.d/CentOS-Linux-AppStream.repo
+```
+清空后粘贴
+```bash
+[appstream] name=CentOS Stream $releasever - AppStream baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/$basearch/os/ gpgcheck=1 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial enabled=1 [appstream-debuginfo] name=CentOS Stream $releasever - AppStream - Debug baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/$basearch/debug/tree/ gpgcheck=1 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial enabled=0 [appstream-source] name=CentOS Stream $releasever - AppStream - Source baseurl=https://mirrors.aliyun.com/centos-stream/$stream/AppStream/source/tree/ gpgcheck=1 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial enabled=0
+```
 
 ## 2、升级系统
 
