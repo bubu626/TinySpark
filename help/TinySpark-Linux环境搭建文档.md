@@ -242,7 +242,7 @@ pip3 install torch torchvision -f https://mirrors.aliyun.com/pytorch-wheels/cu13
 ```bash
 reboot
 ```
-检查PyTorch安装情况，能打印版本信息
+检查PyTorch安装情况，预期能打印版本信息
 ```bash
 python -c "import torch; print(torch.__version__)"
 ```
