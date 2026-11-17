@@ -125,7 +125,36 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 1.4 模型问答
 
 ## 1.5 源码阅读指引
-此处列出看源码的函数顺序
+以class Transformer为入口从顶层到底层阅读，大白话就是代码一行一行看下去。
+以下是预训练时debug打印的模型结构，可以帮助初学者理解模型结构，如何debug也会做成视频上传b站。
+```
+Transformer(
+  (embed): ParallelEmbedding()
+  (embed_dropout): Dropout(p=0.1, inplace=False)
+  (layers): ModuleList(
+    (0-11): 12 x Block(
+      (attn): MLA(
+        (attention_dropout): Dropout(p=0.1, inplace=False)
+        (wq): ColumnParallelLinear()
+        (wkv_a): Linear()
+        (kv_norm): RMSNorm()
+        (wkv_b): ColumnParallelLinear()
+        (wo): RowParallelLinear()
+      )
+      (ffn): MLP(
+        (w1): ColumnParallelLinear()
+        (w2): RowParallelLinear()
+        (w3): ColumnParallelLinear()
+      )
+      (attn_norm): RMSNorm()
+      (ffn_norm): RMSNorm()
+      (residual_dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (norm): RMSNorm()
+  (head): ColumnParallelLinear()
+)
+```
 
 # 2 DeepSeek-V3源码特性解读
 ##### 本章节讲解DeepSeek-V3的MLA、MoE、MTP模块实现细节，需要读者已经了解transformer结构。如果你不了解transformer结构，按[1.5 源码阅读指引](#15-源码阅读指引)的顺序阅读，每一行都有详细的注释，看到MLA部分再回来结合本小节理解。
