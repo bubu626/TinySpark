@@ -125,8 +125,9 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ## 1.4 模型问答
 
 ## 1.5 源码阅读指引
-以class Transformer为入口从顶层到底层阅读，大白话就是代码一行一行看下去。
+
 以下是预训练时debug打印的模型结构，可以帮助初学者理解模型结构，如何debug也会做成视频上传b站。
+以class Transformer为入口从顶层到底层阅读，整个大模型运行也只有下图中这几个函数，所有代码行数加起来几百行，远比各位想象中少。
 ```
 Transformer(
   (embed): ParallelEmbedding()
