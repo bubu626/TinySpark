@@ -194,15 +194,15 @@ custom_channels:
   pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
 ```
 
-安装命令自动补全小工具，可以按tab补全命令
-```bash
-yes | conda install -c conda-forge conda-bash-completion
-```
-
 此时重开一个ssh窗口conda命令就有了，然后升级conda
 ```bash
 conda clean -i
 yes | conda update conda
+```
+
+安装命令自动补全小工具，可以按tab补全命令
+```bash
+yes | conda install -c conda-forge conda-bash-completion
 ```
 
 创建并激活conda环境
