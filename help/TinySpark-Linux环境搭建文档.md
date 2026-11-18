@@ -89,10 +89,6 @@ dnf clean all && dnf makecache
 ```bash
 sudo dnf update -y
 ```
-升级完需要reboot
-```bash
-reboot
-```
 
 ## 3.3 安装gpu驱动
 
