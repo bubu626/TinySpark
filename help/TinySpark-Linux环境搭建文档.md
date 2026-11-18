@@ -153,12 +153,13 @@ reboot
 
 安装时弹框需要手动输入
 ![cuda3](../images/cuda3.png)
-
+选择直接安装
+![cuda4](../images/cuda4.png)
 安装完成通过如下命令后检查，显卡信息右上角就是cuda版本
 ```bash
 nvidia-smi
 ```
-![cuda4](../images/cuda4.png)
+![cuda5](../images/cuda4.png)
 
 ## 3.5 安装miniconda
 在linux服务器上直接执行下载命令
