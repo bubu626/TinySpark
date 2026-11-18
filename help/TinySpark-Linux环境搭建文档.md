@@ -166,7 +166,7 @@ nvidia-smi
 ## 3.5 安装miniconda
 在linux服务器上直接执行下载命令
 ```bash
-wget <https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh>
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 ```
 更改执行权限
 ```bash
