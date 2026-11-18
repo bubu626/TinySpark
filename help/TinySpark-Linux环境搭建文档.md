@@ -194,7 +194,12 @@ custom_channels:
   pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
 ```
 
-此时重开一个ssh窗口conda命令就有了，然后升级conda
+此时conda命令可能还没生效，生效一下环境变量
+```bash
+source .bash_profile
+```
+
+升级conda
 ```bash
 conda clean -i
 yes | conda update conda
