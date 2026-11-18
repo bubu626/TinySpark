@@ -193,22 +193,29 @@ custom_channels:
   conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
   pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
 ```
+
 安装命令自动补全小工具，可以按tab补全命令
+```bash
 yes | conda install -c conda-forge conda-bash-completion
+```
+
 此时重开一个ssh窗口conda命令就有了，然后升级conda
 ```bash
 conda clean -i
 yes | conda update conda
 ```
+
 创建并激活conda环境
 ```bash
 yes | conda create --name tinyspark
 conda activate tinyspark
 ```
+
 修改环境变量，这样打开新的终端界面，将会自动进入tinyspark虚拟环境，不用每次手动激活
 ```bash
 vim ~/.bashrc
 ```
+
 最后一行追加 conda activate tinyspark 并保存
 激活环境变量
 ```bash
