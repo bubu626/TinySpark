@@ -234,7 +234,7 @@ conda install python=3.12 -y
 ```
 pip换源
 ```bash
-pip config set global.index-url <https://mirrors.aliyun.com/pypi/simple>
+pip config set global.index-url https://mirrors.aliyun.com/pypi/simple
 pip config set install.trusted-host pypi.tuna.tsinghua.edu.cn
 ```
 
