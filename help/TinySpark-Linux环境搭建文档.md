@@ -154,7 +154,7 @@ reboot
 安装时弹框需要手动输入
 ![cuda3](../images/cuda3.png)
 
-选择直接安装
+选择直接安装  
 ![cuda4](../images/cuda4.png)
 
 安装完成通过如下命令后检查，显卡信息右上角就是cuda版本
