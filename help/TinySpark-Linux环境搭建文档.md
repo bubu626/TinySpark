@@ -170,7 +170,7 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 ```
 更改执行权限
 ```bash
-chmod 755 [Miniconda3-latest-Linux-x86_64.sh](https://Miniconda3-latest-Linux-x86_64.sh)
+chmod 755 Miniconda3-latest-Linux-x86_64.sh
 ```
 安装miniconda
 ```bash
