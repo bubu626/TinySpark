@@ -172,7 +172,7 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 ```bash
 chmod 755 Miniconda3-latest-Linux-x86_64.sh
 ```
-安装miniconda，需要敲一次回车，输入一次yes
+安装miniconda
 ```bash
 ./Miniconda3-latest-Linux-x86_64.sh
 ```
