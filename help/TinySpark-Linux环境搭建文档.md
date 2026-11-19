@@ -263,7 +263,7 @@ python -c "import torch; print(torch.__version__)"
 sudo yum install git
 ```
 
-## 3.10 制作快速停止命令
+## 3.10 制作快速停止命令(需要先下载源码)
 
 个人调试预训练和微调时需要频繁终止后台进程，制作一个命令方便操作
 ```bash
