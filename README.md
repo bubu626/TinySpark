@@ -123,6 +123,14 @@ torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ```
 
 ## 1.4 模型问答
+训练完成后，在./TinySpark/outputs/目录下会生成模型文件，在./TinySpark/eval下执行脚本将模型文件格式从pt转为safetensor用于问答
+```bash
+python convert_pt_safetensor.py pretrain/20261119-171606/TinySpark_pretrain_epoch3_step264650.pt --rank 0 --world_size 1
+```
+将会在./TinySpark/eval/deepseek-v3目录下生成model0-mp1.safetensors文件，在eval目录下执行命令开始问答
+```bash
+python /home/TinySpark/model/deepseekV3/generate.py --ckpt-path ./deepseek-v3 --config ./configs/config-single-pretrain.json --interactive --max-new-tokens 20960 --temperature 0
+```
 
 ## 1.5 源码阅读指引
 
