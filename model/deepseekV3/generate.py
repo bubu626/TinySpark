@@ -155,7 +155,7 @@ def main(
         model.eval()
     tokenizer = AutoTokenizer.from_pretrained(ckpt_path)
     # print("使用的聊天模板:", tokenizer.chat_template)
-    tokenizer.decode(generate(model, [tokenizer.encode("DeepSeek")], 2, -1, 1.)[0])
+    # tokenizer.decode(generate(model, [tokenizer.encode("DeepSeek")], 2, -1, 1.)[0])
     # 加载模型权重并转换数据类型
     from safetensors.torch import load_file
     state_dict = load_file(os.path.join(ckpt_path, f"model{rank}-mp{world_size}.safetensors"), device="cuda")
@@ -193,7 +193,7 @@ def main(
                 messages.clear()
                 continue
             messages.append({"role": "user", "content": prompt})
-            prompt_tokens = tokenizer.apply_chat_template(messages, add_generation_prompt=True)
+            prompt_tokens = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_dict=False)
             # print("输入的messages:", messages)
             # print("应用模板后的raw tokens:", prompt_tokens)
             # print("解码后的完整输入:", tokenizer.decode(prompt_tokens))
