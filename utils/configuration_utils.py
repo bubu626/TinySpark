@@ -80,7 +80,7 @@ def getArgs() -> argparse.Namespace:
     parser.add_argument("--accumulation_steps", type=int, default=8, help="Gradient accumulation steps")
     parser.add_argument("--grad_clip", type=float, default=1.0, help="Gradient clipping threshold")
     parser.add_argument("--output_dir", type=str, default="./outputs/pretrain/", help="Output directory")
-    parser.add_argument("--epochs", type=int, default=3, help="Number of epochs")
+    parser.add_argument("--epochs", type=int, default=2, help="Number of epochs")
     parser.add_argument("--base_lr", type=float, default=1e-3, help="Learning rate")
     # 训练调度
     parser.add_argument("--warmup_steps", type=int, default=2000, help="线性 warmup 步数；若为 0 则按比例自动设置")
