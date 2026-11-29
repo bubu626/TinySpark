@@ -25,7 +25,7 @@ class LMDataset(Dataset):
         sample = self.samples[idx]
 
         # 构建输入文本
-        text = f"{str(sample['text'])}"
+        text = f"{str(sample['text'])}{self.tokenizer.eos_token}"
         encoding = self.tokenizer(
             text,
             max_length=self.max_length,
