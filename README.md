@@ -86,9 +86,9 @@ cd TinySpark && pip install -r requirements.txt -i https://mirrors.aliyun.com/py
 ```bash
 pip install modelscope-hub -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-在TinySpark目录，执行下载预训练数据集的命令
+在TinySpark目录，执行命令进行
 ```bash
-nohup ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl \
+nohup ms-hub download gongjy/minimind_dataset pretrain_t2t_mini.jsonl sft_t2t_mini.jsonl \
   --repo-type dataset \
   --local-dir ./datasets \
   --max-workers 8 > download.log 2>&1 &
@@ -97,8 +97,6 @@ nohup ms-hub download gongjy/minimind_dataset pretrain_t2t.jsonl \
 ```bash
 tail -f download.log
 ```
-微调数据集更大，请找空闲时间自行下载sft_t2t.jsonl
-  
 
 ## 1.2 执行预训练
 该命令会删除旧的日志文件，创建新的日志文件记录预训练日志；setsid会挂起进程，因此退出终端不中断训练。
