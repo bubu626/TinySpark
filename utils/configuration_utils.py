@@ -80,7 +80,7 @@ def getArgs() -> argparse.Namespace:
     parser.add_argument("--accumulation_steps", type=int, default=8, help="Gradient accumulation steps")
     parser.add_argument("--grad_clip", type=float, default=1.0, help="Gradient clipping threshold")
     parser.add_argument("--output_dir", type=str, default="./outputs/pretrain/", help="Output directory")
-    parser.add_argument("--epochs", type=int, default=2, help="Number of epochs")
+    parser.add_argument("--epochs", type=int, default=3, help="Number of epochs")
     parser.add_argument("--base_lr", type=float, default=1e-3, help="Learning rate")
     # 训练调度
     parser.add_argument("--warmup_steps", type=int, default=2000, help="线性 warmup 步数；若为 0 则按比例自动设置")
@@ -103,8 +103,7 @@ def getArgs() -> argparse.Namespace:
     """sft参数集"""
     parser.add_argument("--sft_switch", action="store_true", help="是否开启sft训练")
     parser.add_argument("--sft_model_path", type=str, default="./outputs/pretrain/20261115/TinySpark_pretrain_epoch3_step44159.pt", help="预训练模型路径")
-    parser.add_argument("--sft_data_path", type=str, default="./datasets/sft_t2t.jsonl", help="Path to training data")
-    # parser.add_argument("--sft_data_path", type=str, default="./datasets/test/quick_sft_512.jsonl", help="Path to training data")
+    parser.add_argument("--sft_data_path", type=str, default="./datasets/sft_t2t_mini.jsonl", help="Path to training data")
     parser.add_argument("--sft_epochs", type=int, default=3, help="Number of epochs")
     parser.add_argument("--sft_learning_rate", type=float, default=5e-4, help="Learning rate")
     parser.add_argument("--sft_accumulation_steps", type=int, default=1, help="Gradient accumulation steps")
