@@ -129,6 +129,8 @@ python convert_pt_safetensor.py pretrain/20261119-171606/TinySpark_pretrain_epoc
 ```bash
 python /home/TinySpark/model/deepseekV3/generate.py --ckpt-path ./deepseek-v3 --config ./configs/config-single-pretrain.json --interactive --max-new-tokens 20960 --temperature 0
 ```
+在命令行即可进行问答
+![ask1](./images/ask1.png)
 
 ## 1.5 源码阅读指引
 
