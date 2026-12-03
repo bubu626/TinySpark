@@ -2,11 +2,11 @@
 
 # <a href="https://passport.ucloud.cn?cps_code=nU6Jgidy8SCvUYfm6ru12" style="text-decoration: none; border-bottom: none; color: #27ae60;">点击此处邀请链接注册，新用户选用云服务器后可进群领取奖励</a>
 ![ucloud_signup1](../images/ucloud_signup1.png)
-![ucloud_signup2](../images/ucloud_signup2.png)
 </div>
 
 # 1 GPU云服务器选取
-点击上方链接跳转且注册之后，再次点击链接回到云服务器选择界面，本项目作者使用的机型如下 <br>
+点击上方链接跳转且注册之后，回到官网首页找到云服务入口<br>
+![ucloud_signup2](../images/ucloud_signup2.png)
 注意：Tesla T4效率很低，如果不是为了最低成本尝试分布式运行，不建议选择，推荐4090单卡或多卡 <br>
 ![ucloud_4090](../images/ucloud_4090.png)
 ![ucloud_t4](../images/ucloud_t4.png)
