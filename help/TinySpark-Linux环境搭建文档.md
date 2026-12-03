@@ -5,7 +5,7 @@
 </div>
 
 # 1 GPU云服务器选取
-点击上方链接跳转且注册之后，回到官网首页找到云服务入口<br>
+点击上方链接跳转且注册之后，回到官网首页找到GPU云服务器入口<br>
 ![ucloud_signup2](../images/ucloud_signup2.png)
 注意：Tesla T4效率很低，如果不是为了最低成本尝试分布式运行，不建议选择，推荐4090单卡或多卡 <br>
 ![ucloud_4090](../images/ucloud_4090.png)
