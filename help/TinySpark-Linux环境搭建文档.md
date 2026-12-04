@@ -90,7 +90,7 @@ dnf clean all && dnf makecache
 sudo dnf update -y
 ```
 
-## 3.3 安装gpu驱动
+## 3.3 安装GPU驱动
 
 编辑文件追加内容
 ```bash
