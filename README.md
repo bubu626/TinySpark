@@ -71,7 +71,7 @@
 
 # 1 快速开始
 ## 1.1 拉取项目和数据集
-* 如果你没有GPU或linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)
+* 如果你没有GPU或linux机器，[点击这里](./help/TinySpark-Linux环境搭建文档.md)，配套教学视频[TinySpark安装教程](https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files) 
 
 * 克隆仓库。首次在linux命令行登录需要配置一下Github的登陆，不会的问一下大模型，实在不会的下载成zip解压到自己的服务器上。
 ```bash
