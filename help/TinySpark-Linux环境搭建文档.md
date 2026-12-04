@@ -119,11 +119,11 @@ dnf install -y kernel-devel gcc gcc-c++ make
 
 下载后上传到linux服务器上修改执行权限，版本号以实际为准
 ```bash
-chmod a+x ./NVIDIA-Linux-x86_64-620.70.06.run
+chmod a+x ./NVIDIA-Linux-x86_64-620.85.02.run
 ```
 开始安装GPU驱动
 ```bash
-sudo sh ./NVIDIA-Linux-x86_64-620.70.06.run
+sudo sh ./NVIDIA-Linux-x86_64-620.85.02.run
 ```
 在这个过程里会弹出对话框，只有OK的直接回车，带选择的按下图勾选
 
