@@ -111,13 +111,10 @@ tail -200f logs/single.log
 ```
 
 ## 1.3 执行SFT微调
+SFT之前需要更改utils/configuration_utils.py中的sft_model_path参数值，填写预训练模型的相对路径。
 单卡SFT命令。同样会先删除旧的日志文件。
 ```bash
 rm -rf logs/single-sft.log && setsid python -u pretrain_deepseek_v3.py --sft_switch >> logs/single-sft.log 2>&1
-```
-多卡SFT命令
-```bash
-torchrun --nproc_per_node 2 pretrain_deepseek_v3.py --ddp
 ```
 
 ## 1.4 模型问答
